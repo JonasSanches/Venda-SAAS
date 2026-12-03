@@ -735,7 +735,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
           <small>TRANSPORTADORAS · ESTADIA NO BRASIL</small>
           <h2 id="transportation-callout-title">Estadia: transforme a espera comprovada em uma cobrança organizada.</h2>
           <p>No Brasil, registre chegada, liberação, capacidade do veículo e documentos da viagem. O fluxo considera a franquia de 5 horas prevista no art. 11 da Lei nº 11.442/2007 e guarda as evidências para a cobrança.</p>
-          <a href="/cadastro">Conhecer o módulo de Estadia <span>→</span></a>
+          <a href="/estadia">Conhecer o módulo de Estadia <span>→</span></a>
           <em>Fluxo operacional e documental. A aplicação da regra depende do contrato e das condições da operação.</em>
         </div>
         <figure className="transportation-system-shot real-transport-shot" aria-label="Tela do módulo de estadia do Venda+">
