@@ -3,8 +3,7 @@ export type DigitalCategory = "NEGOCIOS" | "TECNOLOGIA" | "ESPIRITUALIDADE" | "S
 export type DigitalCurrency = "BRL" | "USD";
 export type DigitalProduct = { slug:string; category:DigitalCategory; title:string; hook:string; pages:number; pdfFile:string; kindleFile:string; prices?:Partial<Record<DigitalFormat,number>>; currency?:DigitalCurrency; language?:"pt-BR"|"en"; translationOf?:string };
 
-const STANDARD_PRICES:Record<DigitalFormat,number>={PDF:11.99,KINDLE:39.99};
-export const digitalPrices=(product:DigitalProduct):Record<DigitalFormat,number>=>({...STANDARD_PRICES,...product.prices});
+export const digitalPrices=(_product:DigitalProduct):Record<DigitalFormat,number>=>({PDF:0,KINDLE:0});
 export const digitalCurrency=(product:DigitalProduct):DigitalCurrency=>product.currency??"BRL";
 
 export const DIGITAL_PRODUCTS:DigitalProduct[]=[
