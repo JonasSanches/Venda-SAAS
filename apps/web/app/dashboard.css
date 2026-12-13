@@ -23,6 +23,25 @@ main[data-theme="blue"] .cash-actions input:-webkit-autofill{-webkit-text-fill-c
 main[data-theme="blue"] .cash-movements .movement:not(.head),
 main[data-theme="blue"] .cash-movements .movement strong{color:#e5eef9}
 main[data-theme="blue"] .cash-movements .movement span{color:#c3d4e5}
+/* Formulários fiscais e exemplos de ajuda seguem a paleta azul do sistema. */
+main[data-theme="blue"] .fiscal-grid form{background:#102942;border-color:#285171;color:#e5eef9;box-shadow:none}
+main[data-theme="blue"] .fiscal-grid form h3{color:#f3f8ff}
+main[data-theme="blue"] .fiscal-grid form input::placeholder{color:#9fb6d0}
+main[data-theme="blue"] .help-center-embedded .help-system-tour-grid>article{background:#102942;border-color:#285171;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded .help-system-screen{aspect-ratio:auto;min-height:0;height:auto;background:#0b2139!important;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded .help-system-screen>header{background:#164875!important;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded .help-screen-body{height:auto;min-height:180px}
+main[data-theme="blue"] .help-center-embedded .help-screen-body main{display:block;min-height:0;padding:10px;background:#0e2943;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded :is(.help-pdv-body,.help-cash-body,.help-stock-body){min-height:180px;background:#0e2943;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded :is(.help-screen-kpis span,.help-mini-chart,.help-search,.help-product-grid span,.help-pdv-body aside,.help-cash-actions span,.help-cash-list,.help-stock-body section){background:#153550;border-color:#315a7c;color:#e5eef9}
+main[data-theme="blue"] .help-center-embedded :is(.help-screen-kpis small,.help-pdv-body aside small,.help-cash-actions small,.help-cash-list p,.help-cash-list p small,.help-stock-body section header small){color:#b5cde3}
+main[data-theme="blue"] .help-center-embedded .help-stock-body section header{background:#1b4161;color:#b5cde3}
+main[data-theme="blue"] .help-center-embedded .help-stock-body section p{border-color:#315a7c}
+main[data-theme="blue"] .help-center-embedded .help-mini-chart>div{background:repeating-linear-gradient(to bottom,#315a7c 0,#315a7c 1px,transparent 1px,transparent 17px)}
+main[data-theme="blue"] .help-center-embedded .help-tour-copy h3{color:#f3f8ff}
+main[data-theme="blue"] .help-center-embedded .help-tour-copy p{color:#b7cce1}
+main[data-theme="blue"] .help-center-embedded .help-tour-copy>b{color:#bcd9f3;border-color:#315a7c}
+@media(max-width:600px){main[data-theme="blue"] .help-center-embedded :is(.help-pdv-body,.help-cash-body,.help-stock-body),main[data-theme="blue"] .help-center-embedded .help-screen-body{min-height:150px}}
 main[data-theme] .cash-movements .movement{grid-template-columns:minmax(100px,1fr) minmax(90px,.8fr) minmax(180px,2fr) minmax(150px,1.2fr) minmax(130px,1.2fr);min-width:740px}
 main[data-theme] .cash-movements{overflow-x:auto}
 .order{align-items:center;grid-template-columns:.5fr 1fr 1.4fr auto}.order-deliver{justify-self:end;padding:6px 8px!important;font-size:9px}.product-cost-editor{display:flex;gap:4px}.product-cost-editor input{min-width:0;width:78px;padding:6px!important}.product-cost-editor button{padding:6px!important;font-size:9px}
