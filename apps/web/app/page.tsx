@@ -62,6 +62,7 @@ type DashboardData = {
   rejectedInvoices: number;
   revenueTrend: number[];
   marginTrend: number[];
+  grossResultTrend?: Array<number | null>;
 };
 type BranchInfo = { id: string; name: string; state: string };
 type SystemTheme = "green" | "blue" | "lilac" | "gray" | "brown" | "white";
@@ -918,7 +919,7 @@ function Overview({
         ))}
       </div>
       {dashboard&&<section className="executive-analysis" aria-label="Análise operacional dos últimos sete dias">
-        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita dos últimos 7 dias</h2><p>Vendas pagas por dia, incluindo hoje.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><RevenueLineChart values={data.revenueTrend}/></article>
+        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita e resultado dos últimos 7 dias</h2><p>Resultado bruto: vendas menos custo dos produtos vendidos.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><RevenueLineChart values={data.revenueTrend} results={dashboard.grossResultTrend}/></article>
         <article className="executive-alerts"><header><div><small>ACOMPANHAMENTO</small><h2>Pontos de atenção</h2><p>Situação da filial selecionada.</p></div></header><ul><li><span>Produtos com estoque baixo</span><strong>{data.stockRisk}</strong></li><li><span>Entregas fora do prazo</span><strong>{data.lateDeliveries}</strong></li><li><span>Caixas com divergência hoje</span><strong>{data.cashDivergenceCount}</strong></li><li><span>Notas rejeitadas hoje</span><strong>{data.rejectedInvoices}</strong></li></ul></article>
       </section>}
       <div className="modules">
@@ -940,10 +941,10 @@ function Overview({
     </>
   );
 }
-function RevenueLineChart({values}:{values:number[]}){
-  const max=Math.max(...values,1), count=Math.max(values.length-1,1), point=(value:number,index:number)=>({x:40+index/count*520,y:150-(value/max)*110});
+function RevenueLineChart({values,results}:{values:number[];results?:Array<number|null>}){
+  const validResults=results?.filter((value):value is number=>value!==null)??[], max=Math.max(...values,...validResults,1), min=Math.min(...validResults,0), range=max-min||1, count=Math.max(values.length-1,1), point=(value:number,index:number)=>({x:40+index/count*520,y:150-((value-min)/range)*110});
   const markers=new Set([0,Math.round(count/3),Math.round(count*2/3),count]);
-  return <div className="executive-line-chart" role="img" aria-label={`Receita dos últimos sete dias: ${values.map(value=>money(value)).join(", ")}`}><svg viewBox="0 0 600 190" aria-hidden="true" preserveAspectRatio="none"><path className="executive-grid" d="M40 40H560M40 95H560M40 150H560"/><polyline className="executive-revenue-line" points={values.map((value,index)=>{const p=point(value,index);return `${p.x},${p.y}`}).join(" ")}/>{values.map((value,index)=>{if(!markers.has(index))return null;const p=point(value,index);return <g key={index}><circle cx={p.x} cy={p.y} r="4"/><text x={p.x} y={p.y-10} textAnchor="middle">{money(value)}</text></g>})}</svg><div className="executive-line-dates">{values.map((_,index)=>{const date=new Date();date.setDate(date.getDate()-(values.length-1-index));return <span key={index}>{new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}).format(date)}</span>})}</div></div>;
+  return <div className="executive-line-chart"><div className="executive-chart-legend"><span><i className="revenue"/>Receita</span><span><i className="profit"/>Resultado bruto positivo</span><span><i className="loss"/>Prejuízo bruto</span></div><svg viewBox="0 0 600 190" role="img" aria-label={`Receita: ${values.map(value=>money(value)).join(", ")}. Resultado bruto: ${results?.map(value=>value===null?"custo não informado":money(value)).join(", ")??"indisponível"}.`} preserveAspectRatio="none"><path className="executive-grid" d="M40 40H560M40 95H560M40 150H560"/><polyline className="executive-revenue-line" points={values.map((value,index)=>{const p=point(value,index);return `${p.x},${p.y}`}).join(" ")}/>{values.map((value,index)=>{if(!markers.has(index))return null;const p=point(value,index);return <g key={index}><circle cx={p.x} cy={p.y} r="4"/><text x={p.x} y={p.y-10} textAnchor="middle">{money(value)}</text></g>})}{results?.map((value,index)=>{if(value===null)return null;const p=point(value,index),previous=index>0?results[index-1]:null,prev=previous==null?null:point(previous,index-1);return <g key={`result-${index}`} className={value<0?"gross-loss":"gross-profit"}>{prev&&<line x1={prev.x} y1={prev.y} x2={p.x} y2={p.y}/>}<circle cx={p.x} cy={p.y} r="3"/></g>})}</svg><div className="executive-line-dates">{values.map((_,index)=>{const date=new Date();date.setDate(date.getDate()-(values.length-1-index));return <span key={index}>{new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}).format(date)}</span>})}</div>{results?.some(value=>value===null)&&<p className="executive-cost-note">Resultado indisponível nos dias com produtos sem custo cadastrado.</p>}</div>;
 }
 function DashboardIcon({name}:{name:string}){
   const common={width:25,height:25,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,"aria-hidden":true};

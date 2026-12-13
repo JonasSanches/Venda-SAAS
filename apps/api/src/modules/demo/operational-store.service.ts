@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { withTenant } from "@varejo/database";
 import { DemoStore } from "./demo-store.service";
+import { grossResult } from "./gross-result";
 import { tenantContext } from "../../common/tenant-context";
 
 const number = (value: unknown) => Number(value ?? 0);
@@ -65,11 +66,12 @@ export class OperationalStore {
       const period=(from:Date,to:Date)=>{const selected=orderValues.filter(order=>order.createdAt>=from&&order.createdAt<to),revenue=selected.reduce((sum,order)=>sum+order.revenue,0),cost=selected.reduce((sum,order)=>sum+order.cost,0);return{revenue,margin:revenue>0?(revenue-cost)/revenue*100:0}};
       const today=period(start,end),previous=period(previousStart,start),change=(current:number,before:number)=>before===0?(current>0?100:0):(current-before)/Math.abs(before)*100;
       const revenueTrend=Array.from({length:7},(_,index)=>{const from=new Date(trendStart.getTime()+index*DAY_MS);return Number(period(from,new Date(from.getTime()+DAY_MS)).revenue.toFixed(2))});
+      const grossResultTrend=Array.from({length:7},(_,index)=>{const from=new Date(trendStart.getTime()+index*DAY_MS),to=new Date(from.getTime()+DAY_MS);return grossResult(orders.filter(order=>order.createdAt>=from&&order.createdAt<to).map(order=>({revenue:number(order.total),items:order.items.map(item=>({quantity:number(item.quantity),unitCost:item.unitCost==null?(item.product.cost==null?null:number(item.product.cost)):number(item.unitCost)}))}))) });
       const marginTrend=Array.from({length:7},(_,index)=>{const from=new Date(trendStart.getTime()+index*DAY_MS);return Number(period(from,new Date(from.getTime()+DAY_MS)).margin.toFixed(1))});
       const balanceMap=new Map(balances.map(item=>[item.productId,number(item._sum.quantity)])),stockRisk=products.filter(product=>(balanceMap.get(product.id)??0)<=5).length;
       const now=Date.now(),limitMs=tenant.deliveryAlertMinutes*60_000,lateDeliveries=deliveries.filter(delivery=>delivery.deliveredAt?(delivery.deliveredAt>=start&&delivery.deliveredAt<end&&delivery.deliveredAt.getTime()-delivery.createdAt.getTime()>limitMs):now-delivery.createdAt.getTime()>limitMs).length;
       const cashDivergence=cashSessions.reduce((sum,session)=>sum+Math.abs(number(session.difference)),0),cashDivergenceCount=cashSessions.filter(session=>Math.abs(number(session.difference))>=0.01).length;
-      return{revenueToday:Number(today.revenue.toFixed(2)),revenueChange:Number(change(today.revenue,previous.revenue).toFixed(1)),realMargin:Number(today.margin.toFixed(1)),marginChange:Number((today.margin-previous.margin).toFixed(1)),cashDivergence:Number(cashDivergence.toFixed(2)),cashDivergenceCount,stockRisk,stockRiskThreshold:5,lateDeliveries,deliveryAlertMinutes:tenant.deliveryAlertMinutes,rejectedInvoices:rejectedDocuments,revenueTrend,marginTrend};
+      return{revenueToday:Number(today.revenue.toFixed(2)),revenueChange:Number(change(today.revenue,previous.revenue).toFixed(1)),realMargin:Number(today.margin.toFixed(1)),marginChange:Number((today.margin-previous.margin).toFixed(1)),cashDivergence:Number(cashDivergence.toFixed(2)),cashDivergenceCount,stockRisk,stockRiskThreshold:5,lateDeliveries,deliveryAlertMinutes:tenant.deliveryAlertMinutes,rejectedInvoices:rejectedDocuments,revenueTrend,marginTrend,grossResultTrend};
     })
   }
 
