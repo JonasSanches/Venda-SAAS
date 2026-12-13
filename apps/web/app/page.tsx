@@ -913,6 +913,10 @@ function Overview({
           </article>
         ))}
       </div>
+      {dashboard&&<section className="executive-analysis" aria-label="Análise operacional dos últimos sete dias">
+        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita dos últimos 7 dias</h2><p>Vendas pagas por dia, incluindo hoje.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><div className="executive-bars" role="img" aria-label={`Receita dos últimos sete dias: ${data.revenueTrend.map(value=>money(value)).join(", ")}`}>{data.revenueTrend.map((value,index)=>{const date=new Date();date.setDate(date.getDate()-(data.revenueTrend.length-1-index));return <div key={index}><span>{money(value)}</span><i style={{height:`${Math.max(value?4:0,value/Math.max(...data.revenueTrend,1)*100)}%`}}/><small>{new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}).format(date)}</small></div>})}</div></article>
+        <article className="executive-alerts"><header><div><small>ACOMPANHAMENTO</small><h2>Pontos de atenção</h2><p>Situação da filial selecionada.</p></div></header><ul><li><span>Produtos com estoque baixo</span><strong>{data.stockRisk}</strong></li><li><span>Entregas fora do prazo</span><strong>{data.lateDeliveries}</strong></li><li><span>Caixas com divergência hoje</span><strong>{data.cashDivergenceCount}</strong></li><li><span>Notas rejeitadas hoje</span><strong>{data.rejectedInvoices}</strong></li></ul></article>
+      </section>}
       <div className="modules">
         {[
           ["PDV", "Realize uma venda"],
