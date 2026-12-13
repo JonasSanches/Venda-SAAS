@@ -1322,16 +1322,19 @@ function Inventory({
       <h2 className="subtitle">Saldos</h2>
       <div className="stock-grid">
         {stock.map((p) => (
-          <article key={p.id}>
+          <article className="stock-product-card" key={p.id}>
+            {p.imageDataUrl ? <img className="stock-product-image" src={p.imageDataUrl} alt={`Foto de ${p.name}`} /> : <span className="stock-product-image stock-product-placeholder" aria-hidden="true">{p.name.slice(0, 1).toUpperCase()}</span>}
+            <div className="stock-product-info">
             <span>{p.sku}</span>
             <strong>{p.name}</strong>
             <b className={p.quantity <= 5 ? "low" : ""}>{p.quantity}</b>
             <small>unidades</small>
+            </div>
           </article>
         ))}
       </div>
       <h2 className="subtitle">Últimos movimentos</h2>
-      <div className="table">
+      <div className="table stock-movements">
         <div className="movement head">
           <span>Produto</span>
           <span>Tipo</span>
