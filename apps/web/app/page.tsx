@@ -175,6 +175,7 @@ export default function Home() {
     revenue: 0,
     cashOpen: false,
   });
+  const updateCashStatus = useCallback((cashOpen: boolean) => setSummary(current => current.cashOpen === cashOpen ? current : { ...current, cashOpen }), []);
   const [page, setPage] = useState("Visão geral");
   const [mobileViewport, setMobileViewport] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
@@ -391,7 +392,7 @@ export default function Home() {
         {page === "Ajuda e treinamento" ? (
           <HelpCenter segment={session.tenant.segment} embedded />
         ) : page === "Caixa" ? (
-          <Cash token={session.accessToken} onChange={updated} />
+          <Cash key={session.tenant.branch?.id ?? "default"} token={session.accessToken} onChange={updated} onCashStatus={updateCashStatus} />
         ) : page === "PDV" ? (
           <Pdv
             token={session.accessToken}
@@ -686,6 +687,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
             <input
               name="access"
               type="text"
+              autoComplete="username"
               placeholder="seu@email.com ou seu acesso"
               required
             />
@@ -695,6 +697,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
             <input
               name="password"
               type="password"
+              autoComplete="current-password"
               placeholder="Sua senha"
               required
             />
@@ -1538,7 +1541,7 @@ function ProductAreaCalculator({product,available,onClose,onAdd}:{product:Stock;
   const valid=quantity>0;
   return <div className="modal-backdrop" onClick={onClose}><section className="pdv-area-modal" role="dialog" aria-modal="true" aria-labelledby="pdv-area-title" onClick={event=>event.stopPropagation()}><div className="pdv-area-heading"><div><small>CALCULAR QUANTIDADE</small><h2 id="pdv-area-title">{product.name}</h2></div><button type="button" className="secondary" onClick={onClose} aria-label="Fechar calculadora">Fechar</button></div><p>Informe a área e o rendimento indicado pelo fabricante para cada unidade.</p><label>Área a cobrir (m²)<input type="number" min="0" step="any" inputMode="decimal" value={area} onChange={e=>setArea(e.target.value)} placeholder="Ex.: 25" /></label><label>Rendimento por unidade (m²)<input type="number" min="0" step="any" inputMode="decimal" value={coverage} onChange={e=>setCoverage(e.target.value)} placeholder="Ex.: 5" /></label><label>Margem de perda (%)<input type="number" min="0" max="100" step="any" inputMode="decimal" value={loss} onChange={e=>setLoss(e.target.value)}/></label>{valid&&<div className="pdv-area-result"><span>Quantidade estimada</span><strong>{quantity} unidade(s)</strong><span>Total: {money(quantity*product.price)}</span><small>Disponível para adicionar: {available}. Confirme o rendimento e as condições de aplicação.</small></div>}{valid&&quantity>available&&<p className="error">Quantidade maior que o estoque disponível.</p>}<button type="button" disabled={!valid||quantity>available} onClick={()=>onAdd(quantity)}>Adicionar à venda</button></section></div>;
 }
-function Cash({ token, onChange }: { token: string; onChange: () => void }) {
+function Cash({ token, onChange, onCashStatus }: { token: string; onChange: () => void; onCashStatus: (open: boolean) => void }) {
   type State = {
     session: null | { id: string; openedAt: string };
     summary: null | {
@@ -1561,14 +1564,19 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
     movements: [],
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
   const load = useCallback(
-    () => request<State>("/cash/current", token).then(setState),
-    [token],
+    () => request<State>("/cash/current", token).then(next => { setState(next); onCashStatus(Boolean(next.session)); setLoaded(true); setError(""); }),
+    [token, onCashStatus],
   );
   useEffect(() => {
-    void load();
+    void load().catch(e => setError(`Não foi possível consultar o caixa: ${(e as Error).message}`)).finally(() => setLoading(false));
   }, [load]);
   async function action(path: string, body: object) {
+    if (saving) return;
+    setSaving(true);
     try {
       await request(`/cash/${path}`, token, {
         method: "POST",
@@ -1579,8 +1587,12 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
       onChange();
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setSaving(false);
     }
   }
+  if (loading) return <div className="detail" role="status">Consultando o caixa da filial…</div>;
+  if (!loaded) return <div className="detail"><div className="error" role="alert">{error}</div><button type="button" onClick={() => { setLoading(true); void load().catch(e => setError((e as Error).message)).finally(() => setLoading(false)); }}>Tentar novamente</button></div>;
   if (!state.session)
     return (
       <div className="detail">
@@ -1604,7 +1616,7 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
               defaultValue="100"
             />
           </label>
-          <button>Abrir caixa</button>
+          <button disabled={saving}>{saving ? "Abrindo…" : "Abrir caixa"}</button>
         </form>
       </div>
     );
@@ -1654,7 +1666,7 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
             required
           />
           <input name="note" placeholder="Motivo" required />
-          <button>Registrar</button>
+          <button disabled={saving}>{saving ? "Aguarde…" : "Registrar"}</button>
         </form>
         <form
           onSubmit={(e) => {
@@ -1671,7 +1683,7 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
             placeholder="Dinheiro contado"
             required
           />
-          <button>Fechar caixa</button>
+          <button disabled={saving}>{saving ? "Aguarde…" : "Fechar caixa"}</button>
         </form>
       </div>
       <h2 className="subtitle">Movimentos do caixa</h2>

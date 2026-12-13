@@ -62,10 +62,10 @@ export function Customers({ token, roles }: { token: string; roles: string[] }) 
     <div className="customers-layout">
       <form className="customer-form" onSubmit={submit}>
         <h3>Novo cliente</h3><p>Cadastre uma vez para encontrar rapidamente na próxima venda.</p>
-        <label>Nome completo<input value={form.name} onChange={event => update("name", event.target.value)} minLength={2} required placeholder="Ex.: Mariana Oliveira" /></label>
-        <div className="customer-form-row"><label>Telefone<input value={form.phone} onChange={event => update("phone", event.target.value)} placeholder="(11) 99999-9999" /></label><label>CPF ou CNPJ <small>opcional</small><input value={form.document} onChange={event => update("document", event.target.value)} placeholder="Somente se necessário" /></label></div>
-        <label>E-mail <small>opcional</small><input type="email" value={form.email} onChange={event => update("email", event.target.value)} placeholder="cliente@email.com" /></label>
-        <label>Endereço <small>essencial para entrega</small><textarea value={form.address} onChange={event => update("address", event.target.value)} placeholder="Rua, número, complemento, bairro e referência" /></label>
+        <label>Nome completo<input name="customerName" autoComplete="name" value={form.name} onChange={event => update("name", event.target.value)} minLength={2} required placeholder="Ex.: Mariana Oliveira" /></label>
+        <div className="customer-form-row"><label>Telefone<input name="customerPhone" type="tel" autoComplete="tel" value={form.phone} onChange={event => update("phone", event.target.value)} placeholder="(11) 99999-9999" /></label><label>CPF ou CNPJ <small>opcional</small><input name="customerDocument" value={form.document} onChange={event => update("document", event.target.value)} placeholder="Somente se necessário" /></label></div>
+        <label>E-mail <small>opcional</small><input name="customerEmail" type="email" autoComplete="email" value={form.email} onChange={event => update("email", event.target.value)} placeholder="cliente@email.com" /></label>
+        <label>Endereço <small>essencial para entrega</small><textarea name="customerAddress" autoComplete="street-address" value={form.address} onChange={event => update("address", event.target.value)} placeholder="Rua, número, complemento, bairro e referência" /></label>
         <label>Observações <small>opcional</small><textarea value={form.notes} onChange={event => update("notes", event.target.value)} placeholder="Preferências, ponto de referência ou informações úteis" /></label>
         <button disabled={busy}>{busy ? "Salvando…" : "Cadastrar cliente"}</button>
         {message && <p className="success">{message}</p>}{error && <p className="error">{error}</p>}
