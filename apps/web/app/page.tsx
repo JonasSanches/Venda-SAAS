@@ -209,7 +209,7 @@ export default function Home() {
     document.addEventListener("keydown", escape);
     return () => { window.clearTimeout(dockTimer.current); document.removeEventListener("pointerdown", dismiss); document.removeEventListener("keydown", escape); };
   }, [mobileViewport, page, dockOpen, resetDockTimer]);
-  const [theme, setTheme] = useState<SystemTheme>("green");
+  const [theme, setTheme] = useState<SystemTheme>("blue");
   const [error, setError] = useState("");
   const [passwordOpen, setPasswordOpen] = useState(false);
   const refresh = useCallback(async (s: Session) => {
@@ -264,7 +264,7 @@ export default function Home() {
   useEffect(() => {
     if (!session) return;
     const savedTheme = localStorage.getItem(`vendamais-theme:${session.tenant.tenantId}`) as SystemTheme | null;
-    setTheme(systemThemes.some((item) => item.id === savedTheme) ? savedTheme! : "green");
+    setTheme(systemThemes.some((item) => item.id === savedTheme) ? savedTheme! : "blue");
   }, [session?.tenant.tenantId]);
   const isPlatformAdmin =
     session?.user.roles.includes("PLATFORM_ADMIN") ?? false;
@@ -914,7 +914,7 @@ function Overview({
         ))}
       </div>
       {dashboard&&<section className="executive-analysis" aria-label="Análise operacional dos últimos sete dias">
-        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita dos últimos 7 dias</h2><p>Vendas pagas por dia, incluindo hoje.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><div className="executive-bars" role="img" aria-label={`Receita dos últimos sete dias: ${data.revenueTrend.map(value=>money(value)).join(", ")}`}>{data.revenueTrend.map((value,index)=>{const date=new Date();date.setDate(date.getDate()-(data.revenueTrend.length-1-index));return <div key={index}><span>{money(value)}</span><i style={{height:`${Math.max(value?4:0,value/Math.max(...data.revenueTrend,1)*100)}%`}}/><small>{new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}).format(date)}</small></div>})}</div></article>
+        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita dos últimos 7 dias</h2><p>Vendas pagas por dia, incluindo hoje.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><RevenueLineChart values={data.revenueTrend}/></article>
         <article className="executive-alerts"><header><div><small>ACOMPANHAMENTO</small><h2>Pontos de atenção</h2><p>Situação da filial selecionada.</p></div></header><ul><li><span>Produtos com estoque baixo</span><strong>{data.stockRisk}</strong></li><li><span>Entregas fora do prazo</span><strong>{data.lateDeliveries}</strong></li><li><span>Caixas com divergência hoje</span><strong>{data.cashDivergenceCount}</strong></li><li><span>Notas rejeitadas hoje</span><strong>{data.rejectedInvoices}</strong></li></ul></article>
       </section>}
       <div className="modules">
@@ -935,6 +935,11 @@ function Overview({
       </div>
     </>
   );
+}
+function RevenueLineChart({values}:{values:number[]}){
+  const max=Math.max(...values,1), count=Math.max(values.length-1,1), point=(value:number,index:number)=>({x:40+index/count*520,y:150-(value/max)*110});
+  const markers=new Set([0,Math.round(count/3),Math.round(count*2/3),count]);
+  return <div className="executive-line-chart" role="img" aria-label={`Receita dos últimos sete dias: ${values.map(value=>money(value)).join(", ")}`}><svg viewBox="0 0 600 190" aria-hidden="true" preserveAspectRatio="none"><path className="executive-grid" d="M40 40H560M40 95H560M40 150H560"/><polyline className="executive-revenue-line" points={values.map((value,index)=>{const p=point(value,index);return `${p.x},${p.y}`}).join(" ")}/>{values.map((value,index)=>{if(!markers.has(index))return null;const p=point(value,index);return <g key={index}><circle cx={p.x} cy={p.y} r="4"/><text x={p.x} y={p.y-10} textAnchor="middle">{money(value)}</text></g>})}</svg><div className="executive-line-dates">{values.map((_,index)=>{const date=new Date();date.setDate(date.getDate()-(values.length-1-index));return <span key={index}>{new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"}).format(date)}</span>})}</div></div>;
 }
 function DashboardIcon({name}:{name:string}){
   const common={width:25,height:25,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,"aria-hidden":true};
