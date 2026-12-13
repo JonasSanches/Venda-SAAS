@@ -5,6 +5,22 @@ import { useEffect, useState } from "react";
 type Locale = "pt-BR" | "en";
 
 const english: Record<string, string> = {
+  "TELAS DO VENDA+ · AMBIENTE DE DEMONSTRAÇÃO": "VENDA+ SCREENS · DEMONSTRATION ENVIRONMENT",
+  "Conheça as telas que apoiam sua operação.": "Explore the screens that support your operation.",
+  "Veja o painel, as vendas, o estoque e os clientes no Venda+. As capturas mostram a interface real com dados de uma empresa fictícia; alguns rótulos da imagem estão em português e inglês.": "Explore the dashboard, sales, inventory, and customers in Venda+. These screenshots show the real interface with fictional business data; some labels appear in Portuguese and English.",
+  "Veja como usar as telas do sistema.": "See how to use the system screens.",
+  "As imagens mostram o Venda+ com dados de uma empresa fictícia. Selecione uma imagem para vê-la em tamanho maior; alguns rótulos estão em português e inglês.": "These images show Venda+ with fictional business data. Select an image to view it at full size; some labels appear in Portuguese and English.",
+  "Ampliar imagem ↗": "Enlarge image ↗",
+  "Venda e pedido": "Sales and orders",
+  "Clientes": "Customers",
+  "Acompanhe receita, resultado bruto e alertas de caixa, estoque e entregas na filial selecionada.": "Track revenue, gross result, and cash, inventory, and delivery alerts for the selected branch.",
+  "Confira os indicadores e o gráfico dos últimos sete dias.": "Review the indicators and the chart for the last seven days.",
+  "Busque produtos, toque para adicioná-los e confira quantidades, total e forma de pagamento antes de finalizar.": "Find products, select them, and check quantities, total, and payment method before completing the sale.",
+  "Use o carrinho para revisar e ajustar cada item.": "Use the cart to review and adjust each item.",
+  "Consulte os saldos com fotos e acompanhe os últimos movimentos dos produtos.": "Review stock balances with photos and track recent product movements.",
+  "Selecione o produto, informe a quantidade e registre o motivo de uma movimentação.": "Select a product, enter the quantity, and record the reason for a stock movement.",
+  "Cadastre nome e contato e encontre as informações de clientes já registrados.": "Register names and contact details and find existing customer information.",
+  "Use a busca para localizar um cadastro existente.": "Use search to find an existing customer.",
   "PRIVACIDADE E TRANSPARÊNCIA": "PRIVACY AND TRANSPARENCY",
   "Dados de acesso": "Access data",
   "Ativar notificações no Mac": "Enable Mac notifications",

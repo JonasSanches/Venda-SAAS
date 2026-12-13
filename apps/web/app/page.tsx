@@ -15,7 +15,7 @@ import { request } from "./api-client";
 import { SquareMeterCalculator } from "./square-meter-calculator";
 import { OrderAssistant } from "./order-assistant";
 import { calculateProductUnits } from "./product-area-calculation";
-import styles from "./product-showcase.module.css";
+import { RealScreens } from "./real-screens";
 type Product = {
   id: string;
   sku: string;
@@ -590,14 +590,6 @@ function ChangePassword({
 function Login({ onLogin }: { onLogin: (s: Session) => void }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [zoomedPreview, setZoomedPreview] = useState<string | null>(null);
-  useEffect(() => {
-    if (!zoomedPreview) return;
-    const close = (event: KeyboardEvent) => event.key === "Escape" && setZoomedPreview(null);
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", close);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", close); };
-  }, [zoomedPreview]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
@@ -743,69 +735,11 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
           <a href="/estadia">Conhecer o módulo de Estadia <span>→</span></a>
           <em>Fluxo operacional e documental. A aplicação da regra depende do contrato e das condições da operação.</em>
         </div>
-        <figure className="transportation-system-shot real-transport-shot" aria-label="Tela do módulo de estadia do Venda+">
-          <div className="transport-screen">
-            <header><span>V</span><b>Venda+ <small>Logística</small></b><em>Estadia · Viagem 0381</em></header>
-            <div className="transport-screen-body">
-              <aside><b>Visão geral</b><span>Viagens</span><span className="active">Estadia</span><span>Documentos</span></aside>
-              <main>
-                <div className="transport-screen-heading"><div><small>ACOMPANHAMENTO DE ESTADIA</small><strong>Chegada confirmada</strong><span>Transportadora Horizonte · placa ABC-1D23</span></div><b>Em franquia</b></div>
-                <div className="transport-screen-metrics"><span><small>CHEGADA</small><b>08:42</b></span><span><small>FRANQUIA LEGAL</small><b>5h 00min</b></span><span><small>LIBERAÇÃO</small><b>13:42</b></span></div>
-                <div className="transport-screen-timeline"><span><i></i><b>Chegada registrada</b><small>08:42</small></span><span><i></i><b>Documentos anexados</b><small>08:51</small></span><span><i></i><b>Aguardando liberação</b><small>agora</small></span></div>
-              </main>
-            </div>
-          </div>
-          <figcaption>Tela do módulo de logística e estadia</figcaption>
-        </figure>
+
       </section>
-      <section className={`product-showcase ${styles.previewUpgrade}`} aria-labelledby="product-showcase-title">
-        <div className="showcase-heading">
-          <small>TELAS DO VENDA+ · OPERAÇÃO COMPLETA</small>
-          <h2 id="product-showcase-title">Uma operação integrada, configurada para a sua empresa.</h2>
-          <p>O Venda+ centraliza atendimento, PDV, caixa, estoque, entregas, indicadores e fiscal em uma única operação. Cada implantação é modelada pela nossa equipe para os processos, produtos e filiais do cliente.</p>
-          <div className="showcase-principles"><span><b>PDV, caixa e estoque conectados</b><small>vendas, pagamentos e movimentações trabalham no mesmo fluxo operacional.</small></span><span><b>Painel por filial</b><small>receita, margem, caixa, estoque e entregas reunidos na visão de cada unidade.</small></span><span><b>Fiscal configurado no projeto</b><small>documentos e integrações definidos conforme a operação e a contratação.</small></span></div>
-        </div>
-        {zoomedPreview && <button className="preview-backdrop" aria-label="Fechar visualização ampliada" onClick={() => setZoomedPreview(null)} />}
-        <div className="showcase-grid operational-showcase-grid">
-          <article className={zoomedPreview === "daily" ? "preview-zoomed" : undefined}>
-            <div className="app-preview sales-report-preview" role="button" tabIndex={0} onClick={() => setZoomedPreview("daily")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("daily")} aria-label="Ampliar prévia do painel operacional por filial">
-              <span className="preview-zoom-trigger" aria-hidden="true">↗ <span>Ver detalhes</span></span>
-              <div className="preview-top"><i></i><i></i><i></i><span>Visão geral · Filial Centro</span></div>
-              <div className="report-screen"><header><span><small>RECEITA HOJE</small><b>R$ 3.460,00</b></span><span><small>MARGEM REAL</small><b>38,4%</b></span></header><div className="report-bars daily-bars"><span><i></i><small>Seg</small></span><span><i></i><small>Ter</small></span><span><i></i><small>Qua</small></span><span><i></i><small>Qui</small></span><span><i></i><small>Sex</small></span><span><i></i><small>Sáb</small></span><span><i></i><small>Hoje</small></span></div><footer><b>Receita dos últimos 7 dias</b><span>Indicadores da filial</span></footer></div>
-            </div>
-            <div className="showcase-copy"><span>01 · VISÃO GERAL</span><h3>Leia a situação da sua filial em uma tela</h3><p>O painel reúne receita do dia, margem real, divergências no caixa, produtos com risco de ruptura e entregas acima do tempo configurado.</p><ul className="restaurant-details"><li><b>Receita:</b> vendas pagas no período</li><li><b>Margem:</b> calculada com o custo cadastrado</li><li><b>Alertas:</b> caixa, estoque e entregas</li></ul></div>
-            {zoomedPreview === "daily" && <button className="preview-close" onClick={() => setZoomedPreview(null)} aria-label="Fechar">×</button>}
-          </article>
-          <article className={zoomedPreview === "weekly" ? "preview-zoomed" : undefined}>
-            <div className="app-preview stock-preview" role="button" tabIndex={0} onClick={() => setZoomedPreview("weekly")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("weekly")} aria-label="Ampliar prévia do PDV do Venda+">
-              <span className="preview-zoom-trigger" aria-hidden="true">↗ <span>Ver detalhes</span></span>
-              <div className="preview-top"><i></i><i></i><i></i><span>PDV · Nova venda</span></div>
-              <div className="stock-screen"><small>VENDA ATUAL</small><h4>Itens do carrinho</h4><div><span><b>Produto</b><b>Qtd.</b><b>Total</b></span><span><i>Produto cadastrado</i><b>2</b><em>R$ 24,00</em></span><span><i>Produto cadastrado</i><b>1</b><em>R$ 12,00</em></span><span><i>Pagamento: Pix</i><b></b><em>R$ 36,00</em></span></div></div>
-            </div>
-            <div className="showcase-copy"><span>02 · PDV</span><h3>Registre a venda sem perder o controle</h3><p>Selecione produtos, confira o saldo, escolha Pix, dinheiro, crédito ou débito e conclua a venda. O sistema registra o pedido, o pagamento e a baixa do estoque.</p><ul className="restaurant-details"><li><b>Produtos:</b> busca e leitura de código</li><li><b>Pagamento:</b> formas registradas na venda</li><li><b>Entrega:</b> balcão ou entrega</li></ul></div>
-            {zoomedPreview === "weekly" && <button className="preview-close" onClick={() => setZoomedPreview(null)} aria-label="Fechar">×</button>}
-          </article>
-          <article className={zoomedPreview === "stock" ? "preview-zoomed" : undefined}>
-            <div className="app-preview stock-preview" role="button" tabIndex={0} onClick={() => setZoomedPreview("stock")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("stock")} aria-label="Ampliar exemplo da tela de controle de estoque">
-              <span className="preview-zoom-trigger" aria-hidden="true">↗ <span>Ver detalhes</span></span>
-              <div className="preview-top"><i></i><i></i><i></i><span>Estoque</span></div>
-              <div className="stock-screen"><small>CONTROLE DE ESTOQUE</small><h4>Saldos e movimentações</h4><div><span><b>Produto</b><b>Saldo</b><b>Situação</b></span><span><i>Original 350ml</i><b>100</b><em>Disponível</em></span><span><i>Heineken 350ml</i><b>18</b><em>Atenção</em></span><span><i>Água 500ml</i><b>64</b><em>Disponível</em></span></div></div>
-            </div>
-            <div className="showcase-copy"><span>03 · ESTOQUE</span><h3>Veja saldo e histórico de cada produto</h3><p>Consulte a quantidade disponível por filial, registre ajustes e acompanhe os movimentos criados por venda, cancelamento e conferência de estoque.</p><ul className="restaurant-details"><li><b>Saldo:</b> calculado pelos movimentos</li><li><b>Ajustes:</b> impedem saldo negativo</li><li><b>Histórico:</b> entradas, vendas e reversões</li></ul></div>
-            {zoomedPreview === "stock" && <button className="preview-close" onClick={() => setZoomedPreview(null)} aria-label="Fechar">×</button>}
-          </article>
-          <article className={zoomedPreview === "delivery" ? "preview-zoomed" : undefined}>
-            <div className="app-preview delivery-preview" role="button" tabIndex={0} onClick={() => setZoomedPreview("delivery")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("delivery")} aria-label="Ampliar prévia de acompanhamento de entregas">
-              <span className="preview-zoom-trigger" aria-hidden="true">↗ <span>Ver detalhes</span></span>
-              <div className="preview-top"><i></i><i></i><i></i><span>Entregas · Hoje</span></div>
-              <div className="delivery-screen"><header><span><small>ENTREGAS HOJE</small><b>3 pedidos</b></span><span><small>CONCLUÍDAS</small><b>1</b></span><span><small>EM ANDAMENTO</small><b>2</b></span><span><small>ALERTA</small><b>1</b></span></header><div><span><b>Pedido #1048</b><small>Venda de entrega · há 18 min</small><em className="route">Em andamento</em></span><span><b>Pedido #1049</b><small>Venda de entrega · há 51 min</small><em>Atenção</em></span><span><b>Pedido #1047</b><small>Entrega registrada · 18:12</small><em className="done">Concluída</em></span></div><footer>Tempo acompanhado no painel da filial</footer></div>
-            </div>
-            <div className="showcase-copy"><span>04 · ENTREGAS</span><h3>Acompanhe o que ainda precisa ser concluído</h3><p>Ao registrar a venda como entrega, o pedido aparece no histórico. A equipe marca a conclusão e o painel alerta quando o tempo ultrapassa o limite configurado pela empresa.</p><ul className="restaurant-details"><li><b>Status:</b> em andamento ou concluída</li><li><b>Alerta:</b> limite de tempo configurável</li><li><b>Histórico:</b> horário da venda e da entrega</li></ul></div>
-            {zoomedPreview === "delivery" && <button className="preview-close" onClick={() => setZoomedPreview(null)} aria-label="Fechar">×</button>}
-          </article>
-        </div>
-        <small className="showcase-data-note">Prévia dos campos e ações disponíveis no Venda+. Valores e produtos são demonstrativos; dados reais ficam isolados por empresa e filial.</small>
-        <div className="showcase-cta"><div><strong>Não é apenas um sistema. É uma visão mais clara da sua empresa.</strong><span>Cadastre sua empresa e comece com seus próprios produtos, equipe e rotina.</span></div><a href="/cadastro">Criar cadastro gratuito</a></div>
+      <section className="product-showcase" aria-labelledby="product-showcase-title">
+        <div className="showcase-heading"><small>TELAS DO VENDA+ · AMBIENTE DE DEMONSTRAÇÃO</small><h2 id="product-showcase-title">Conheça as telas que apoiam sua operação.</h2><p>Veja o painel, as vendas, o estoque e os clientes no Venda+. As capturas mostram a interface real com dados de uma empresa fictícia; alguns rótulos da imagem estão em português e inglês.</p></div>
+        <RealScreens />
       </section>
       <section className="segment-section" id="segmentos" aria-labelledby="segment-title">
         <div className="section-heading"><small>ESPECIALISTAS EM OPERAÇÕES DE NEGÓCIOS</small><h2 id="segment-title">Uma solução completa, customizada para o que a sua operação exige.</h2><p>Somos especialistas nos segmentos abaixo. Entregamos uma única plataforma para vendas, serviços, produtos, estoque, caixa, equipe e filiais, modelada para a realidade da sua empresa e apoiada em boas práticas comprovadas e continuamente atualizadas.</p></div>
@@ -815,15 +749,6 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
         <div className="value-intro"><small>CONTROLE QUE GERA VALOR</small><h2 id="valor-venda-mais">Transforme cada venda em informação para decidir melhor.</h2><p>O Venda+ reúne a operação em painéis simples: o caixa registra, o estoque acompanha, a gestão compara e você controla acessos, filiais e resultados de onde estiver.</p></div>
         <div className="value-numbers"><article><strong>R$ 105 mil</strong><span>em vendas acompanhadas por mês</span><p>Exemplo: 100 vendas por dia, com ticket médio de R$ 35, durante 30 dias.</p></article><article><strong>R$ 2,1 mil</strong><span>de valor potencialmente preservado</span><p>Simulação ilustrativa de uma redução de 2% em perdas sobre R$ 105 mil.</p></article><article><strong>7,5 horas</strong><span>liberadas no fechamento mensal</span><p>Exemplo de economia de 15 minutos por dia com caixa e indicadores organizados.</p></article></div>
         <small className="simulation-note">Os números são exemplos ilustrativos e não representam garantia de faturamento ou economia.</small>
-        <div className="feature-panels">
-          <article role="button" tabIndex={0} data-feature-preview="feature-sale" className={zoomedPreview === "feature-sale" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-sale")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-sale")}><div className="feature-shot sale-shot"><header><i></i><i></i><i></i><small>PDV · Nova venda</small></header><div><section><span>Original 350ml</span><span>Heineken 350ml</span><span>Água 500ml</span></section><aside><small>VENDA ATUAL</small><p>3 produtos</p><strong>R$ 26,00</strong><em>Finalizar venda</em></aside></div></div><b>01</b><h3>Venda e recebimento</h3><p>PDV ágil, carrinho, formas de pagamento, histórico e baixa automática do estoque.</p></article>
-          <article role="button" tabIndex={0} className={zoomedPreview === "feature-panel" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-panel")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-panel")}><div className="feature-shot panel-shot"><header><i></i><i></i><i></i><small>Visão geral</small></header><div className="shot-metrics"><span><small>Faturamento</small><strong>R$ 28.450</strong></span><span><small>Vendas</small><strong>814</strong></span><span><small>Estoque</small><strong>2.397</strong></span></div><div className="shot-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><b>02</b><h3>Gestão por painéis</h3><p>Faturamento, quantidade de vendas, produtos e estoque reunidos para leitura rápida.</p></article>
-          <article role="button" tabIndex={0} className={zoomedPreview === "feature-operation" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-operation")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-operation")}><div className="feature-shot operation-shot"><header><i></i><i></i><i></i><small>Caixa e operação</small></header><div><span><small>08:00</small><b>Abertura do caixa</b><em>+ R$ 200</em></span><span><small>10:42</small><b>Venda #184</b><em>+ R$ 86</em></span><span><small>13:15</small><b>Retirada registrada</b><em className="negative">− R$ 50</em></span></div></div><b>03</b><h3>Controle operacional</h3><p>Caixa, entradas, retiradas, ajustes, filiais e perfis de acesso separados por responsabilidade.</p></article>
-          <article role="button" tabIndex={0} className={zoomedPreview === "feature-access" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-access")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-access")}><div className="feature-shot access-shot"><header><i></i><i></i><i></i><small>Usuários e permissões</small></header><div><span><i>CG</i><b>Carlos Gomes<small>Administrador</small></b><em>Ativo</em></span><span><i>AM</i><b>Ana Martins<small>Gerente</small></b><em>Ativo</em></span><span><i>JS</i><b>João Silva<small>Caixa</small></b><em>Ativo</em></span></div></div><b>04</b><h3>Acesso seguro</h3><p>Contas individuais, permissões por função, bloqueio administrativo e histórico de alterações.</p></article>
-          <article role="button" tabIndex={0} className={zoomedPreview === "feature-support" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-support")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-support")}><div className="feature-shot support-shot"><header><i></i><i></i><i></i><small>Suporte Venda+ · online</small></header><div><p>Olá! Como podemos ajudar sua operação?</p><p>Preciso conferir o fechamento do caixa.</p><p>Vamos verificar juntos. Envie o número do caixa.</p></div><footer><span>Digite sua dúvida...</span><b>➜</b></footer></div><b>05</b><h3>Suporte 24 horas</h3><p>Acompanhamento contínuo para dúvidas e situações importantes da operação.</p></article>
-          <article role="button" tabIndex={0} className={zoomedPreview === "feature-responsive" ? "feature-panel-zoomed" : undefined} onClick={() => setZoomedPreview("feature-responsive")} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && setZoomedPreview("feature-responsive")}><div className="feature-shot responsive-shot"><header><i></i><i></i><i></i><small>Venda+ responsivo</small></header><div><section><small>Faturamento</small><b>R$ 28.450</b><span></span><span></span><span></span></section><aside><small>Vendas</small><b>814</b><i></i><i></i><i></i></aside></div></div><b>06</b><h3>Em qualquer tela</h3><p>Use pelo computador, tablet ou celular, mantendo as informações centralizadas.</p></article>
-        </div>
-        {zoomedPreview?.startsWith("feature-") && <button className="preview-close feature-close" onClick={(event) => { event.stopPropagation(); setZoomedPreview(null); }} aria-label="Fechar">×</button>}
       </section>
       <section className="operation-section" id="como-funciona" aria-labelledby="operation-title">
         <div className="section-heading"><small>DA VENDA À DECISÃO</small><h2 id="operation-title">Tudo conectado para você trabalhar com menos retrabalho.</h2></div>

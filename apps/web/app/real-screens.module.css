@@ -1,0 +1,9 @@
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%}
+.card{min-width:0;overflow:hidden;border:1px solid #cad9e9;border-radius:14px;background:#fff;box-shadow:0 12px 30px #12345712}
+.imageLink{position:relative;display:block;background:#071d34;line-height:0;overflow:hidden}
+.imageLink img{display:block;width:100%;height:auto;aspect-ratio:1920/990;object-fit:contain}
+.imageLink>span{position:absolute;right:10px;bottom:10px;padding:8px 10px;border-radius:6px;background:#f2f7ff;color:#143f6b;font-size:11px;font-weight:700;line-height:1.2}
+.imageLink:focus-visible{outline:3px solid #f5bd22;outline-offset:-3px}
+.copy{display:grid;gap:8px;padding:20px 22px;color:#142b48}.copy small{font-size:10px;font-weight:800;letter-spacing:.12em;color:#126eb5}.copy h3{margin:0;font-size:21px;line-height:1.2}.copy p{margin:0;color:#4c607a;font-size:13px;line-height:1.55}.copy .action{padding-top:10px;border-top:1px solid #dae5f0;color:#27567d;font-weight:650}
+:global(main[data-theme="blue"]) .card{background:#102942;border-color:#285171;box-shadow:none}:global(main[data-theme="blue"]) .copy{color:#f3f8ff}:global(main[data-theme="blue"]) .copy small{color:#7ac7f8}:global(main[data-theme="blue"]) .copy p{color:#c0d3e6}:global(main[data-theme="blue"]) .copy .action{color:#a8d8fa;border-color:#315a7c}
+@media(max-width:700px){.gallery{grid-template-columns:1fr;gap:14px}.copy{padding:16px}.copy h3{font-size:19px}.imageLink>span{font-size:10px}}
