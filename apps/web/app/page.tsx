@@ -1394,7 +1394,7 @@ function Pdv({
       return false;
     }
     setCart(old => ({ ...old, [product.id]: (old[product.id] ?? 0) + quantity }));
-    setMessage(`${product.name} adicionado ao carrinho.`);
+    setMessage("");
     return true;
   }
   function addByBarcode(code: string) {
