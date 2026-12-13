@@ -12,7 +12,6 @@ export function RealScreens() {
     {screens.map((screen, index) => <article className={styles.card} key={screen.file}>
       <a className={styles.imageLink} href={`/telas-reais/${screen.file}.png`} target="_blank" rel="noreferrer" aria-label={`Abrir imagem da tela ${screen.title} em tamanho original`}>
         <img src={`/telas-reais/${screen.file}.png`} alt={`Tela real de ${screen.title} no ambiente de demonstração do Venda+`} loading="lazy" />
-        <span>Ampliar imagem ↗</span>
       </a>
       <div className={styles.copy}><small>{String(index + 1).padStart(2, "0")} · VENDA+</small><h3>{screen.title}</h3><p>{screen.text}</p><p className={styles.action}>{screen.action}</p></div>
     </article>)}
