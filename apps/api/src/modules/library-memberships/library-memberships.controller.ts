@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Headers, Param, Post, Query, Res, StreamableFile } from "@nestjs/common";
-import type { FastifyReply } from "fastify";
+import { Body, Controller, Get, Headers, Param, Post, Query, Req, Res, StreamableFile } from "@nestjs/common";
+import type { FastifyReply, FastifyRequest } from "fastify";
+import { downloadMetadata } from "../digital-products/download-metadata";
 import { Public } from "../../common/public.decorator";
 import { LibraryMembershipCheckoutDto, LibraryMembershipLoginDto } from "./library-memberships.dto";
 import { LibraryMembershipsService, libraryMembershipSessionSeconds } from "./library-memberships.service";
@@ -18,5 +19,5 @@ export class LibraryMembershipsController{
   @Public()@Post("logout")async logout(@Headers("cookie")cookie:string|undefined,@Res({passthrough:true})reply:FastifyReply){const result=await this.memberships.logout(cookieValue(cookie));reply.header("Set-Cookie",sessionCookie());return result}
   @Public()@Get("me")async me(@Headers("cookie")cookie?:string){return{member:await this.memberships.me(cookieValue(cookie))}}
   @Public()@Get("books")catalog(@Headers("cookie")cookie?:string){return this.memberships.catalog(cookieValue(cookie))}
-  @Public()@Get("books/:slug/:format/download")async download(@Param("slug")slug:string,@Param("format")format:string,@Headers("cookie")cookie:string|undefined,@Res({passthrough:true})reply:FastifyReply){const file=await this.memberships.download(cookieValue(cookie),slug,format);reply.header("Content-Type",file.type);reply.header("Content-Disposition",`attachment; filename*=UTF-8''${encodeURIComponent(file.name)}`);reply.header("Cache-Control","private, no-store");return new StreamableFile(file.stream)}
+  @Public()@Get("books/:slug/:format/download")async download(@Param("slug")slug:string,@Param("format")format:string,@Headers("cookie")cookie:string|undefined,@Req()req:FastifyRequest,@Res({passthrough:true})reply:FastifyReply){const file=await this.memberships.download(cookieValue(cookie),slug,format,downloadMetadata(req));reply.header("Content-Type",file.type);reply.header("Content-Disposition",`attachment; filename*=UTF-8''${encodeURIComponent(file.name)}`);reply.header("Cache-Control","private, no-store");return new StreamableFile(file.stream)}
 }

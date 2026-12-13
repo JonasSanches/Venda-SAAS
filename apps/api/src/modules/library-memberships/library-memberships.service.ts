@@ -43,7 +43,7 @@ export class LibraryMembershipsService{
   async logout(session?:string){try{const membership=await this.authenticated(session);await prisma.libraryMembership.update({where:{id:membership.id},data:{sessionVersion:{increment:1}}})}catch{}return{ok:true}}
   async me(session?:string){const membership=await this.authenticated(session);return{email:membership.email};}
   async catalog(session?:string){await this.authenticated(session);return this.products.catalog()}
-  async download(session:string|undefined,slug:string,format:string){const membership=await this.authenticated(session);return this.products.memberDownload(slug,format,membership.email)}
+  async download(session:string|undefined,slug:string,format:string,metadata:{ipAddress?:string;city?:string;browser?:string}){const membership=await this.authenticated(session);return this.products.memberDownload(slug,format,membership.email,metadata)}
 }
 
 export const libraryMembershipSessionSeconds=SESSION_SECONDS;

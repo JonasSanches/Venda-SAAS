@@ -1160,10 +1160,24 @@ model DigitalPurchase {
   lastDownloadedAt  DateTime? @map("last_downloaded_at")
   createdAt         DateTime  @default(now()) @map("created_at")
   updatedAt         DateTime  @updatedAt @map("updated_at")
+  downloadEvents    DigitalDownloadEvent[]
 
   @@index([email, createdAt])
   @@index([status])
   @@map("digital_purchases")
+}
+
+model DigitalDownloadEvent {
+  id           String @id @default(uuid()) @db.Uuid
+  purchaseId   String @map("purchase_id") @db.Uuid
+  ipAddress    String? @map("ip_address") @db.VarChar(64)
+  city         String? @db.VarChar(120)
+  browser      String? @db.VarChar(80)
+  downloadedAt DateTime @default(now()) @map("downloaded_at")
+  purchase     DigitalPurchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  @@index([downloadedAt])
+  @@index([purchaseId])
+  @@map("digital_download_events")
 }
 
 // This account is deliberately separate from Tenant/User. A library member is

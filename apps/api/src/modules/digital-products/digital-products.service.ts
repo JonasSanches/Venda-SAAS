@@ -63,28 +63,35 @@ export class DigitalProductsService{
     return{received:true};
   }
   async status(id:string,token:string){let purchase=await prisma.digitalPurchase.findUnique({where:{id}});if(!purchase||purchase.downloadToken!==token)throw new NotFoundException("Compra não encontrada");const product=this.product(purchase.productSlug);await this.refreshStripePurchase(purchase,product);purchase=await prisma.digitalPurchase.findUniqueOrThrow({where:{id}});return{id:purchase.id,status:purchase.status,title:product.title,format:purchase.format,downloadUrl:purchase.status==="APPROVED"?`/api/digital-products/purchases/${purchase.id}/download?token=${encodeURIComponent(token)}`:undefined}}
-  async download(id:string,token:string){
+  async download(id:string,token:string,metadata:{ipAddress?:string;city?:string;browser?:string}={}){
     const purchase=await prisma.digitalPurchase.findUnique({where:{id}});if(!purchase||purchase.downloadToken!==token)throw new NotFoundException("Download não encontrado");if(purchase.status!=="APPROVED")throw new ForbiddenException("Pagamento ainda não aprovado");
     const product=this.product(purchase.productSlug),file=this.file(product,purchase.format as DigitalFormat);if(!existsSync(file))throw new NotFoundException("Arquivo temporariamente indisponível");
     const updated=await prisma.digitalPurchase.update({where:{id},data:{downloadCount:{increment:1},lastDownloadedAt:new Date()}});
+    await this.recordDownload(updated.id,metadata);
     await this.notifyDownload(product.title,purchase.format,`${updated.id}-${updated.downloadCount}`);
     return{stream:createReadStream(file),name:purchase.format==="PDF"?product.pdfFile:product.kindleFile,type:purchase.format==="PDF"?"application/pdf":"application/epub+zip"};
   }
   async englishFreeDownloads(){
     const products=DIGITAL_PRODUCTS;
     const purchases=await prisma.digitalPurchase.findMany({where:{status:"APPROVED",downloadCount:{gt:0}},orderBy:{lastDownloadedAt:"desc"},select:{id:true,email:true,productSlug:true,format:true,downloadCount:true,lastDownloadedAt:true,createdAt:true}});
+    const events=await prisma.digitalDownloadEvent.findMany({orderBy:{downloadedAt:"desc"},take:100,include:{purchase:{select:{productSlug:true,format:true}}}});
     const productBySlug=new Map(products.map(product=>[product.slug,product]));
     const downloads=purchases.reduce((total,purchase)=>total+purchase.downloadCount,0);
-    return{summary:{downloads,readers:new Set(purchases.map(purchase=>purchase.email.trim().toLowerCase())).size,lastDownloadedAt:purchases.find(purchase=>purchase.lastDownloadedAt)?.lastDownloadedAt??null},items:purchases.slice(0,100).map(purchase=>({id:purchase.id,title:productBySlug.get(purchase.productSlug)?.title??purchase.productSlug,format:purchase.format,downloads:purchase.downloadCount,downloadedAt:purchase.lastDownloadedAt,createdAt:purchase.createdAt}))};
+    return{summary:{downloads,readers:new Set(purchases.map(purchase=>purchase.email.trim().toLowerCase())).size,lastDownloadedAt:purchases.find(purchase=>purchase.lastDownloadedAt)?.lastDownloadedAt??null},items:purchases.slice(0,100).map(purchase=>({id:purchase.id,title:productBySlug.get(purchase.productSlug)?.title??purchase.productSlug,language:productBySlug.has(purchase.productSlug)?(productBySlug.get(purchase.productSlug)?.language??"pt-BR"):null,format:purchase.format,downloads:purchase.downloadCount,downloadedAt:purchase.lastDownloadedAt,createdAt:purchase.createdAt})),events:events.map(event=>({id:event.id,title:productBySlug.get(event.purchase.productSlug)?.title??event.purchase.productSlug,language:productBySlug.has(event.purchase.productSlug)?(productBySlug.get(event.purchase.productSlug)?.language??"pt-BR"):null,format:event.purchase.format,downloadedAt:event.downloadedAt,city:event.city,browser:event.browser,ipAddress:event.ipAddress}))};
+  }
+  private async recordDownload(purchaseId:string,metadata:{ipAddress?:string;city?:string;browser?:string}){
+    try { await prisma.digitalDownloadEvent.create({data:{purchaseId,...metadata}}); }
+    catch(error) { console.error("Falha ao registrar dados do download",error); }
   }
   private async notifyDownload(title:string,format:string,id:string){
     try{const administrators=await prisma.user.findMany({where:{tenantId:PLATFORM_TENANT_ID,status:"ACTIVE",roles:{some:{role:{name:"PLATFORM_ADMIN"}}}},select:{id:true}});await this.push.sendToUsers(administrators.map(administrator=>administrator.id),{title:"Novo download na biblioteca",body:`${title} · ${format}`,url:"/admin",tag:`library-download-${id}`})}catch(error){console.error("Falha ao enviar aviso de download",error)}
   }
-  async memberDownload(slug:string,format:string,email:string){
+  async memberDownload(slug:string,format:string,email:string,metadata:{ipAddress?:string;city?:string;browser?:string}={}){
     if(format!=="PDF"&&format!=="KINDLE")throw new NotFoundException("Formato não encontrado");
     const product=this.product(slug),file=this.file(product,format);
     if(!existsSync(file))throw new NotFoundException("Esta edição ainda está sendo preparada para a área de membros");
     const id=randomUUID();await prisma.digitalPurchase.create({data:{id,externalReference:`member-download-${id}`,downloadToken:randomUUID(),productSlug:slug,format,email:email.trim().toLowerCase(),amount:0,status:"APPROVED",downloadCount:1,lastDownloadedAt:new Date()}});
+    await this.recordDownload(id,metadata);
     await this.notifyDownload(product.title,format,id);
     return{stream:createReadStream(file),name:format==="PDF"?product.pdfFile:product.kindleFile,type:format==="PDF"?"application/pdf":"application/epub+zip"};
   }
