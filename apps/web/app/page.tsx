@@ -1556,6 +1556,8 @@ function Cash({ token, onChange, onCashStatus }: { token: string; onChange: () =
       type: string;
       amount: number;
       note: string;
+      createdAt: string;
+      actorName?: string | null;
     }>;
   };
   const [state, setState] = useState<State>({
@@ -1688,11 +1690,14 @@ function Cash({ token, onChange, onCashStatus }: { token: string; onChange: () =
       </div>
       <h2 className="subtitle">Movimentos do caixa</h2>
       <div className="table cash-movements">
+        <div className="movement head"><strong>Tipo</strong><span>Valor</span><span>Motivo</span><span>Data e hora</span><span>Usuário</span></div>
         {state.movements.map((m) => (
           <div className="movement" key={m.id}>
             <strong>{m.type}</strong>
             <span>{money(m.amount)}</span>
             <span>{m.note}</span>
+            <span>{m.createdAt ? new Date(m.createdAt).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "Não informada"}</span>
+            <span>{m.actorName ?? "Não registrado"}</span>
           </div>
         ))}
       </div>

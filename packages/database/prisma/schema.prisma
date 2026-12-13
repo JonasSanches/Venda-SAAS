@@ -1012,6 +1012,7 @@ model CashMovement {
   paymentMethod String           @map("payment_method")
   note          String
   orderId       String?          @map("order_id") @db.Uuid
+  actorId       String?          @map("actor_id") @db.Uuid
   createdAt     DateTime         @default(now()) @map("created_at")
   tenant        Tenant           @relation(fields: [tenantId], references: [id])
   cashSession   CashSession      @relation(fields: [cashSessionId], references: [id])

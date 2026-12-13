@@ -23,6 +23,8 @@ main[data-theme="blue"] .cash-actions input:-webkit-autofill{-webkit-text-fill-c
 main[data-theme="blue"] .cash-movements .movement:not(.head),
 main[data-theme="blue"] .cash-movements .movement strong{color:#e5eef9}
 main[data-theme="blue"] .cash-movements .movement span{color:#c3d4e5}
+main[data-theme] .cash-movements .movement{grid-template-columns:minmax(100px,1fr) minmax(90px,.8fr) minmax(180px,2fr) minmax(150px,1.2fr) minmax(130px,1.2fr);min-width:740px}
+main[data-theme] .cash-movements{overflow-x:auto}
 .order{align-items:center;grid-template-columns:.5fr 1fr 1.4fr auto}.order-deliver{justify-self:end;padding:6px 8px!important;font-size:9px}.product-cost-editor{display:flex;gap:4px}.product-cost-editor input{min-width:0;width:78px;padding:6px!important}.product-cost-editor button{padding:6px!important;font-size:9px}
 @media(max-width:1250px){.executive-metrics{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.executive-metrics{grid-template-columns:repeat(2,1fr)}.dashboard-settings{grid-template-columns:1fr}.dashboard-settings button{width:100%}}
