@@ -489,6 +489,7 @@ export default function Admin() {
                   <option value="PIZZERIA">Pizzaria</option>
                   <option value="WINERY">Adega</option>
                   <option value="RETAIL">Loja</option>
+                  <option value="PAINT_STORE">Loja de tintas</option>
                   <option value="APPAREL_CUSTOMIZATION">Confecção e personalizados</option>
                   <option value="TRANSPORTATION">Transportadora</option>
                   <option value="WORKSHOP">Oficina mecânica</option>
@@ -605,7 +606,7 @@ export default function Admin() {
 const date = (value?: string) =>
   value ? new Date(value).toLocaleString("pt-BR") : "—";
 const segmentName = (value?: string) =>
-  ({ RESTAURANT: "Restaurante", PIZZERIA: "Pizzaria", WINERY: "Adega", RETAIL: "Loja", APPAREL_CUSTOMIZATION: "Confecção e personalizados", TRANSPORTATION: "Transportadora", WORKSHOP: "Oficina mecânica", QR_SALES: "Menu Digital por QRCode" })[
+  ({ RESTAURANT: "Restaurante", PIZZERIA: "Pizzaria", WINERY: "Adega", RETAIL: "Loja", PAINT_STORE: "Loja de tintas", APPAREL_CUSTOMIZATION: "Confecção e personalizados", TRANSPORTATION: "Transportadora", WORKSHOP: "Oficina mecânica", QR_SALES: "Menu Digital por QRCode" })[
     value ?? ""
   ] ??
   value ??

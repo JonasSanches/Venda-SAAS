@@ -396,6 +396,7 @@ export default function Home() {
           <Pdv
             token={session.accessToken}
             products={products}
+            segment={session.tenant.segment}
             onSale={updated}
           />
         ) : page === "Estoque" ? (
@@ -1352,10 +1353,12 @@ function Inventory({
 function Pdv({
   token,
   products,
+  segment,
   onSale,
 }: {
   token: string;
   products: Product[];
+  segment?: string;
   onSale: () => void;
 }) {
   const [stock, setStock] = useState<Stock[]>([]);
@@ -1441,14 +1444,16 @@ function Pdv({
           <button type="button" className="secondary" onClick={startReader}>Ler código</button>
         </form>
         {mobileScannerOpen&&<MobileScannerPair token={token} onClose={()=>setMobileScannerOpen(false)} onRead={addByBarcode}/>}
-        <div className="pdv-catalog-heading"><div><h2>Produtos</h2><p>Toque em adicionar ou calcule a quantidade por área.</p></div><a href="#venda-atual">Ver venda · {Object.values(cart).reduce((a,b)=>a+b,0)} item(ns)</a></div>
+        <div className="pdv-catalog-heading"><div><h2>Produtos</h2><p>{segment === "PAINT_STORE" ? "Toque no produto para adicionar ou calcule a quantidade por área." : "Toque no produto para adicionar à venda."}</p></div><a href="#venda-atual">Ver venda · {Object.values(cart).reduce((a,b)=>a+b,0)} item(ns)</a></div>
         <label className="pdv-search">Buscar produto<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nome, SKU ou código de barras" /></label>
         <div className="product-cards">
           {stock.filter(p=>p.active && `${p.name} ${p.sku} ${p.barcode??""}`.toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR"))).map((p) => (
             <article className="pdv-product-tile" key={p.id}>
+              <button type="button" className="pdv-product-select" disabled={p.quantity <= (cart[p.id]??0)} onClick={()=>addQuantity(p,1)} aria-label={`Adicionar ${p.name} à venda`}>
               {p.imageDataUrl?<img className="pdv-product-image" src={p.imageDataUrl} alt={`Foto de ${p.name}`}/>:<span className="pdv-product-image placeholder" aria-hidden="true">{p.name.slice(0,1).toUpperCase()}</span>}
-              <div className="pdv-product-details"><small>{p.sku}</small><strong>{p.name}</strong><b>{money(p.price)}</b><small>Disponível: {Math.max(0,p.quantity-(cart[p.id]??0))}</small></div>
-              <div className="pdv-product-actions"><button type="button" disabled={p.quantity <= (cart[p.id]??0)} onClick={()=>addQuantity(p,1)}>+ Adicionar</button><button type="button" className="secondary" onClick={()=>setCalculating(p)} aria-label={`Calcular m² para ${p.name}`}>Calcular m²</button></div>
+              <span className="pdv-product-details"><small>{p.sku}</small><strong>{p.name}</strong><b>{money(p.price)}</b><small>Disponível: {Math.max(0,p.quantity-(cart[p.id]??0))}</small></span>
+              </button>
+              <div className={`pdv-product-actions${segment === "PAINT_STORE" ? "" : " single-action"}`}><button type="button" disabled={p.quantity <= (cart[p.id]??0)} onClick={()=>addQuantity(p,1)}>+ Adicionar</button>{segment === "PAINT_STORE" && <button type="button" className="secondary" onClick={()=>setCalculating(p)} aria-label={`Calcular m² para ${p.name}`}>Calcular m²</button>}</div>
             </article>
           ))}
         </div>
