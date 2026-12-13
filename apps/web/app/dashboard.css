@@ -10,6 +10,19 @@ main[data-theme] .cash-summary span,main[data-theme] .detail small,main[data-the
 main[data-theme] .cash-summary strong,main[data-theme] .table strong,main[data-theme] .table .movement:not(.head),main[data-theme] .table .row:not(.head),main[data-theme] .table .product-row:not(.head){color:#172033}
 main[data-theme] .table .positive,main[data-theme] .table .product-row b{color:#087a53}main[data-theme] .table .negative{color:#b42318}
 main[data-theme] .cash-actions form .secondary,main[data-theme] .product-form .secondary,main[data-theme] .stock-form .secondary,main[data-theme] .branch-form .secondary,main[data-theme] .bulk-import .secondary,main[data-theme] .pdv-scanner .secondary,main[data-theme] .fiscal-grid form .secondary,main[data-theme] .password-modal .secondary,main[data-theme] .scanner-modal .secondary{color:#087a53!important;border-color:#087a53!important}
+
+/* Caixa no tema azul: superfícies escuras e contraste legível. */
+main[data-theme="blue"] .cash-summary article,
+main[data-theme="blue"] .cash-actions form{background:#102942;border:1px solid #285171;color:#e5eef9;box-shadow:none}
+main[data-theme="blue"] .cash-summary article span{color:#b7cce1}
+main[data-theme="blue"] .cash-summary article strong{color:#f3f8ff}
+main[data-theme="blue"] .cash-actions input,
+main[data-theme="blue"] .cash-actions select{background:#081d32;color:#f3f8ff;border-color:#356080}
+main[data-theme="blue"] .cash-actions input::placeholder{color:#a8bed3}
+main[data-theme="blue"] .cash-actions input:-webkit-autofill{-webkit-text-fill-color:#f3f8ff;box-shadow:0 0 0 1000px #081d32 inset}
+main[data-theme="blue"] .cash-movements .movement:not(.head),
+main[data-theme="blue"] .cash-movements .movement strong{color:#e5eef9}
+main[data-theme="blue"] .cash-movements .movement span{color:#c3d4e5}
 .order{align-items:center;grid-template-columns:.5fr 1fr 1.4fr auto}.order-deliver{justify-self:end;padding:6px 8px!important;font-size:9px}.product-cost-editor{display:flex;gap:4px}.product-cost-editor input{min-width:0;width:78px;padding:6px!important}.product-cost-editor button{padding:6px!important;font-size:9px}
 @media(max-width:1250px){.executive-metrics{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.executive-metrics{grid-template-columns:repeat(2,1fr)}.dashboard-settings{grid-template-columns:1fr}.dashboard-settings button{width:100%}}

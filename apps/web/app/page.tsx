@@ -1675,7 +1675,7 @@ function Cash({ token, onChange }: { token: string; onChange: () => void }) {
         </form>
       </div>
       <h2 className="subtitle">Movimentos do caixa</h2>
-      <div className="table">
+      <div className="table cash-movements">
         {state.movements.map((m) => (
           <div className="movement" key={m.id}>
             <strong>{m.type}</strong>
