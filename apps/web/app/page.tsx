@@ -911,7 +911,7 @@ function Overview({
       <div className={`executive-metrics ${dashboard?"":"loading"}`} aria-busy={!dashboard}>
         {cards.map(card => (
           <article key={card.id} className={card.tone}>
-            <div className="metric-card-heading"><span>{card.label}</span><span className="metric-indicators"><DashboardIcon name={card.id}/><span className={`metric-beacon ${dashboard ? card.tone : "pending"}`} role="img" aria-label={!dashboard ? "Carregando indicador" : card.tone === "danger" ? "Alerta" : card.tone === "warning" ? "Atenção" : "Situação normal"} title={!dashboard ? "Carregando indicador" : card.tone === "danger" ? "Alerta" : card.tone === "warning" ? "Atenção" : "Situação normal"}><i /></span></span></div>
+            <div className="metric-card-heading"><span className="metric-label"><span>{card.label}</span><span className={`metric-beacon ${dashboard ? card.tone : "pending"}`} role="img" aria-label={!dashboard ? "Carregando indicador" : card.tone === "danger" ? "Alerta" : card.tone === "warning" ? "Atenção" : "Situação normal"} title={!dashboard ? "Carregando indicador" : card.tone === "danger" ? "Alerta" : card.tone === "warning" ? "Atenção" : "Situação normal"}><i /></span></span><DashboardIcon name={card.id}/></div>
             <strong>{card.value}</strong>
             <div className="metric-card-footer"><small>{card.detail}</small><Sparkline values={card.trend}/></div>
           </article>
