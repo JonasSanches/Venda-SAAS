@@ -7,9 +7,12 @@ const screens = [
   { file: "clientes", title: "Clientes", text: "Cadastre nome e contato e encontre as informações de clientes já registrados.", action: "Use a busca para localizar um cadastro existente." },
 ];
 
-export function RealScreens() {
+export function RealScreens({ includePizzeria = false }: { includePizzeria?: boolean }) {
+  const visibleScreens = includePizzeria ? [...screens, {
+    file: "pizzaria", title: "Pizzaria", text: "Monte pizzas por tamanho e sabor, acrescente bordas e acompanhe os pedidos na produção.", action: "Confira a comanda e envie o pedido para a cozinha.",
+  }] : screens;
   return <div className={styles.gallery}>
-    {screens.map((screen, index) => <article className={styles.card} key={screen.file}>
+    {visibleScreens.map((screen, index) => <article className={styles.card} key={screen.file}>
       <a className={styles.imageLink} href={`/telas-reais/${screen.file}.png`} target="_blank" rel="noreferrer" aria-label={`Abrir imagem da tela ${screen.title} em tamanho original`}>
         <img src={`/telas-reais/${screen.file}.png`} alt={`Tela real de ${screen.title} no ambiente de demonstração do Venda+`} loading="lazy" />
       </a>

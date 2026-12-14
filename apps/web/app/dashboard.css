@@ -159,6 +159,32 @@ main[data-theme] .pizza-choice-row button:focus-visible{outline:3px solid #6dc7f
 .help-pizzeria-guide header small{color:#1686d3;font-weight:800;font-size:11px;letter-spacing:.12em}
 .help-pizzeria-guide h2{margin:8px 0;font-size:26px}
 .help-pizzeria-guide header p,.help-pizzeria-note{color:var(--muted,#52647b);line-height:1.6;font-size:14px}
+
+/* Manual interno: superfícies e texto legíveis no tema azul. */
+main[data-theme="blue"] .help-center-embedded .help-section>header,
+main[data-theme="blue"] .help-center-embedded .help-system-tour>header,
+main[data-theme="blue"] .help-center-embedded .help-pizzeria-guide>header{display:block}
+main[data-theme="blue"] .help-center-embedded .help-system-tour h2,
+main[data-theme="blue"] .help-center-embedded .help-section h2,
+main[data-theme="blue"] .help-center-embedded .help-pizzeria-guide h2,
+main[data-theme="blue"] .help-center-embedded .help-video-plan h2{color:#edf5ff}
+main[data-theme="blue"] .help-center-embedded .help-system-tour>header>p,
+main[data-theme="blue"] .help-center-embedded .help-section>header p,
+main[data-theme="blue"] .help-center-embedded .help-pizzeria-guide header p{color:#b9cde3}
+main[data-theme="blue"] .help-center-embedded .help-flow,
+main[data-theme="blue"] .help-center-embedded .help-video-plan{background:#102942!important;border-color:#285171}
+main[data-theme="blue"] .help-center-embedded .help-flow li,
+main[data-theme="blue"] .help-center-embedded .help-video-plan p{color:#b9cde3}
+main[data-theme="blue"] .help-center-embedded .help-flow li b{color:#edf5ff}
+main[data-theme="blue"] .help-center-embedded .help-task-grid article,
+main[data-theme="blue"] .help-center-embedded .help-role-grid article,
+main[data-theme="blue"] .help-center-embedded .help-faq details{background:#102942;border-color:#285171}
+main[data-theme="blue"] .help-center-embedded .help-task-grid h3,
+main[data-theme="blue"] .help-center-embedded .help-role-grid b,
+main[data-theme="blue"] .help-center-embedded .help-faq summary{color:#edf5ff}
+main[data-theme="blue"] .help-center-embedded .help-task-grid p,
+main[data-theme="blue"] .help-center-embedded .help-role-grid p,
+main[data-theme="blue"] .help-center-embedded .help-faq details p{color:#b9cde3}
 .help-pizzeria-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .help-pizzeria-steps article{padding:18px;border:1px solid var(--line,#d4e0eb);border-radius:10px;background:var(--paper,#fff)}
 .help-pizzeria-steps article>b{color:var(--green,#1769c8);font-size:13px}
