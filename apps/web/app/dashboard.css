@@ -150,6 +150,11 @@ main[data-theme="white"] .product-row.head{background:#e9f4ed;color:var(--muted)
 .help-pizzeria-guide{margin:34px 0 48px;color:var(--ink,#172033)}
 main[data-theme="blue"] .pizza-summary article b{color:#f3f8ff}
 main[data-theme="blue"] .pizza-ticket label,main[data-theme="blue"] .pizza-extras label{color:#b7cce1}
+main[data-theme]:not([data-theme="white"]) .pizza-choice-row button{background:color-mix(in srgb,var(--paper) 75%,#57718a);border-color:var(--line);color:var(--ink)}
+main[data-theme]:not([data-theme="white"]) .pizza-choice-row button small{color:inherit;opacity:.9}
+main[data-theme]:not([data-theme="white"]) .pizza-choice-row button:hover{border-color:var(--green)}
+main[data-theme]:not([data-theme="white"]) .pizza-choice-row button.selected{background:#e4ad32;border-color:#e4ad32;color:#172033}
+main[data-theme] .pizza-choice-row button:focus-visible{outline:3px solid #6dc7ff;outline-offset:2px}
 .help-pizzeria-guide header{max-width:800px;margin-bottom:18px}
 .help-pizzeria-guide header small{color:#1686d3;font-weight:800;font-size:11px;letter-spacing:.12em}
 .help-pizzeria-guide h2{margin:8px 0;font-size:26px}
