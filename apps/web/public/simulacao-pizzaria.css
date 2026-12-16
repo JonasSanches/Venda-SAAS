@@ -1,0 +1,37 @@
+.game-section{padding-top:35px;padding-bottom:110px}
+.game-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:30px}
+.game-heading h2{font:600 clamp(34px,4vw,52px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:14px 0 0;max-width:680px}
+.game-heading h2 em{color:#cf9df0;font-style:normal}
+.game-heading>p{max-width:340px;color:#d8c8db;line-height:1.7;font-size:14px}
+.game-shell{border:1px solid #ffffff2a;background:#20092c;border-radius:12px;overflow:hidden;box-shadow:0 20px 80px #08000d70}
+.game-shell--warning{border-color:#ff747c;box-shadow:0 0 0 3px #ff747c44,0 20px 80px #08000d70}
+.game-shell--good{border-color:#54d6a0;box-shadow:0 0 0 3px #54d6a044,0 20px 80px #08000d70}
+.game-scene{position:relative;aspect-ratio:3/1;background:#220b31}
+.game-scene img{display:block;width:100%;height:100%;object-fit:cover}
+.game-hotspot{position:absolute;border:1px solid #ffe990;background:#ffe15c;color:#2b0a36;border-radius:999px;padding:8px 13px;font:800 12px 'Montserrat',sans-serif;box-shadow:0 4px 18px #1c002c99;cursor:pointer;transition:transform .18s,background .18s}
+.game-hotspot:hover,.game-hotspot:focus-visible,.game-hotspot[aria-pressed=true]{background:#fff4ae;transform:translateY(-4px);outline:2px solid #fff;outline-offset:3px}
+.game-hotspot--1{left:8%;top:61%}.game-hotspot--2{left:32%;top:58%}.game-hotspot--3{left:76%;top:58%}
+.game-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:36px;padding:32px;background:linear-gradient(135deg,#30103f,#1b0b28)}
+.game-console small.kicker{display:block}
+.game-title{font:600 clamp(24px,2.6vw,34px)/1.15 'Playfair Display',Georgia,serif;margin:12px 0;color:#fff}
+.game-context{font-size:14px;line-height:1.75;color:#e4d7e8;margin:0 0 20px}
+.game-signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.game-signal{display:flex;gap:9px;padding:12px;border:1px solid #ffffff27;border-radius:7px;background:#ffffff0c}
+.game-signal__dot{width:10px;height:10px;flex:none;margin-top:4px;border-radius:50%;background:#54d6a0}
+.game-signal--amarelo .game-signal__dot{background:#ffd64a}.game-signal--vermelho .game-signal__dot{background:#ff6d74}
+.game-signal strong,.game-signal small{display:block}.game-signal strong{font-size:12px;color:#fff}.game-signal small{font-size:10px;color:#dfd0e2;line-height:1.45;margin-top:5px}
+.game-prompt{font-size:12px;color:#f8d34c;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.game-choices{display:grid;gap:8px}
+.game-choice{width:100%;text-align:left;border:1px solid #ffffff32;border-radius:6px;background:#ffffff0a;padding:13px 15px;color:#fff;font:600 13px/1.45 'Montserrat',sans-serif;cursor:pointer}
+.game-choice:hover,.game-choice:focus-visible{border-color:#ffe064;background:#ffffff19;outline:2px solid #ffe064;outline-offset:2px}
+.game-choice:disabled{opacity:.6;cursor:default}
+.game-feedback{min-height:0;margin-top:12px;font-size:13px;line-height:1.6;color:#f7f1f8}
+.game-feedback:not(:empty){padding:12px 14px;border-radius:6px;background:#ffffff0d}
+.game-feedback.is-good{border-left:3px solid #54d6a0}.game-feedback.is-warning{border-left:3px solid #ff747c}
+.game-next{margin-top:12px;border:0;background:#f8d34c;color:#270b32;border-radius:5px;padding:12px 16px;font:800 12px 'Montserrat',sans-serif;cursor:pointer}
+.game-next[hidden]{display:none}
+.game-footnote{font-size:11px;color:#c7b5cd;line-height:1.6;margin:16px 0 0}
+.game-noscript{color:#d9c6df}
+@media(max-width:850px){.game-heading{display:block}.game-heading>p{max-width:600px}.game-console{grid-template-columns:1fr;gap:22px}.game-hotspot{font-size:10px;padding:6px 9px}}
+@media(max-width:600px){.game-section{padding-bottom:75px}.game-scene{aspect-ratio:3/1}.game-scene img{object-position:center}.game-hotspot--1{left:2%;top:58%}.game-hotspot--2{left:35%;top:58%}.game-hotspot--3{left:72%;top:58%}.game-console{padding:21px}.game-signals{grid-template-columns:1fr}.game-signal{padding:9px}}
+@media(prefers-reduced-motion:reduce){.game-hotspot{transition:none}}

@@ -114,14 +114,3 @@ body{background:#16051f;color:#faf5ee}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:52px}.product{padding-top:310px}.pizza-art{height:370px}.features article{padding:24px 18px}.features h3{font-size:21px}}
 @media(max-width:600px){.header{height:72px}.hero{padding-bottom:64px}.hero h1{font-size:clamp(66px,17vw,90px)}.product{padding-top:250px}.pizza-art{width:100%;height:310px;top:0;right:auto}.features{display:block}.features article{border-right:0;border-bottom:1px solid #ffffff24;padding:26px 0}.features article:last-child{border-bottom:0}.features h3{margin-top:25px}.section,.plans-section{padding-top:75px;padding-bottom:75px}}
 
-/* A campanha apresenta a mesma equipe ilustrada no módulo de pizzaria. */
-.campaign-banner{padding-top:clamp(24px,3vw,42px)}
-.campaign-banner-frame{overflow:hidden;aspect-ratio:3/1;border:1px solid #ffffff24;border-radius:10px;background:#260b36;box-shadow:0 24px 70px #09000d80}
-.campaign-banner-frame img{display:block;width:100%;height:100%;object-fit:cover;animation:campaign-drift 22s ease-in-out infinite alternate}
-@keyframes campaign-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
-.hero{padding-top:clamp(44px,5vw,76px)}
-.product{padding:28px;background:linear-gradient(145deg,#4c1b65,#220b31);min-height:0}
-.product:before{display:none}
-.product-head,.product-label,.columns,.product-footer{z-index:auto}
-@media(max-width:600px){.campaign-banner{padding-top:20px}.campaign-banner-frame{border-radius:6px}.product{padding:18px}.hero{padding-top:42px}}
-@media(prefers-reduced-motion:reduce){.campaign-banner-frame img{animation:none}}
