@@ -8,3 +8,55 @@ body{font-family:'Montserrat',system-ui,sans-serif}
 .section h2,.plans-section h2{font-family:'Playfair Display',Georgia,serif;letter-spacing:-1.5px}
 .features h3,.plan h3,.price{font-family:'Oswald',sans-serif;letter-spacing:-.5px}
 .hero-note{font-family:'Lobster',cursive;font-size:15px}
+
+/* Venda+ para pizzarias: identidade violeta e dourada. */
+:root{--ink:#f9f4ff;--navy:#120722;--muted:#c2b6db;--gold:#ffdc3d;--cream:#10071f;--line:#ffffff20}
+body{color:var(--ink);background:radial-gradient(ellipse at 82% 8%,#6632bd 0,transparent 31%),radial-gradient(ellipse at 3% 34%,#402071 0,transparent 30%),#10071f}
+.header{height:90px;border-bottom:1px solid #ffffff20}
+.brand span{background:linear-gradient(135deg,#ffdc3d,#ff9e3c);color:#28104e}
+.brand b{color:#ffdf39}
+.header nav a{color:#e1d7f3}
+.header-cta{color:#ffdf39;border-color:#ffdf39}
+.hero{padding-top:82px;padding-bottom:100px;gap:54px}
+.eyebrow,.kicker{color:#ffdb41}
+.eyebrow span{background:#ffda3a;box-shadow:0 0 16px #ffda3a}
+.hero h1{font-size:clamp(58px,6.4vw,96px);line-height:.96;letter-spacing:1px}
+.hero h1 em{color:#ffdb3d}
+.hero-copy>p,.section-head>p,.faq>div>p{color:#dfd5f0}
+.button{background:linear-gradient(110deg,#ffdf42,#ffa835);color:#240e41;border-radius:100px;box-shadow:0 10px 32px #ffb42533}
+.button:hover{background:#ffec82;transform:translateY(-2px)}
+.text-link{color:#f5edff}
+.hero-note{color:#e9d4ff}
+.product{position:relative;overflow:hidden;padding:195px 24px 24px;background:linear-gradient(150deg,#7331c3,#351260 60%,#221039);border:1px solid #e2c2ff50;box-shadow:0 30px 90px #0007;transform:rotate(2deg)}
+.pizza-art{position:absolute;width:250px;height:250px;object-fit:contain;right:-4px;top:-30px;filter:drop-shadow(0 14px 18px #16082988);pointer-events:none}
+.product-head,.product-label,.columns,.product-footer{position:relative}
+.product-head h2{font-family:'Oswald',sans-serif}
+.product-head small,.product-label{color:#e4d4f7}
+.live{background:#ffde3d;color:#30104f;font-weight:800}
+.column{background:#210d3a99;border:1px solid #ffffff19}
+.ticket{background:#4a2471}
+.ticket span,.ticket p,.ticket small{color:#e7d9f2}
+.ticket small{color:#ffe176}
+.ticker{background:linear-gradient(110deg,#f8ce36,#ffae43);color:#2c1241}
+.ticker i{color:#7836c3}
+.section h2 em,.plans-section h2 em{color:#d0a2ff}
+.features article{background:linear-gradient(155deg,#3c1b5e,#25133c);border:1px solid #ffffff20;box-shadow:0 18px 50px #0002}
+.features h3{color:#fff}
+.features p,.note{color:#d2c1e1}
+.icon span{color:#ffdf42}
+.plans-section{background:linear-gradient(140deg,#32115c,#6a30af 55%,#341258);border-top:1px solid #ffffff21;border-bottom:1px solid #ffffff21}
+.plans-section .section-head p{color:#e4d5f1}
+.plan{background:#201035bd;border-color:#ffffff2d}
+.plan.featured{background:linear-gradient(145deg,#ffe76a,#f9bd35);border-color:#ffdf51;color:#291342}
+.plan-top,.plan>p,.pricing-note{color:#e2d5ee}
+.featured .plan-top,.featured>p{color:#624b22}
+.price{color:#ffdd45}
+.featured .price{color:#291342}
+.plan-link{background:#ffdc42;color:#291342;border-radius:100px}
+.featured .plan-link{background:#35144e;color:white}
+.faq .questions details{border-color:#ffffff25}
+details p{color:#d8cae7}
+summary:after{color:#ffdc42}
+footer{background:#0a0414}
+.footer p{color:#c7b6d5}
+@media(max-width:600px){.hero h1{font-size:clamp(54px,13vw,76px)}.product{padding-top:165px;transform:none}.pizza-art{width:210px;height:210px;top:-30px;right:-4px}.section h2,.plans-section h2{letter-spacing:-1px}}
