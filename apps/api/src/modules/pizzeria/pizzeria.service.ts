@@ -99,12 +99,14 @@ export class PizzeriaService {
     return withTenant(tenantId, async tx => {
       const orders=await tx.pizzaOrder.findMany({where:{tenantId,status:{notIn:["COMPLETED","CANCELLED"]}},include:{items:{include:{pizza:{include:{product:true}}}}},orderBy:{createdAt:"asc"},take:80});
       const today=new Date();today.setHours(0,0,0,0);
-      const [todayOrders,paid]=await Promise.all([
+      const [todayOrders,paid,groups]=await Promise.all([
         tx.pizzaOrder.count({where:{tenantId,createdAt:{gte:today},status:{not:"CANCELLED"}}}),
         tx.pizzaOrder.aggregate({where:{tenantId,createdAt:{gte:today},paymentState:"PAID",status:{not:"CANCELLED"}},_sum:{total:true}}),
+        tx.pizzaOrder.groupBy({by:["status"],where:{tenantId,status:{notIn:["COMPLETED","CANCELLED"]}},_count:{_all:true},_min:{createdAt:true}}),
       ]);
-      const byStatus=orders.reduce<Record<string,number>>((all,order:any)=>({...all,[order.status]:(all[order.status]??0)+1}),{});
-      return { orders:orders.map((order:any)=>this.serializeOrder(order)), summary:{todayOrders,paidRevenue:Number(paid._sum.total??0),new:byStatus.NEW??0,preparing:(byStatus.PREPARING??0)+(byStatus.OVEN??0),ready:(byStatus.READY??0)+(byStatus.OUT_FOR_DELIVERY??0)} };
+      const queue=groups.map(group=>({status:group.status,count:group._count._all,oldestCreatedAt:group._min.createdAt?.toISOString()??null}));
+      const byStatus=Object.fromEntries(queue.map(group=>[group.status,group.count])) as Record<string,number>;
+      return { orders:orders.map((order:any)=>this.serializeOrder(order)), queue, summary:{todayOrders,paidRevenue:Number(paid._sum.total??0),new:byStatus.NEW??0,preparing:(byStatus.PREPARING??0)+(byStatus.OVEN??0),ready:(byStatus.READY??0)+(byStatus.OUT_FOR_DELIVERY??0)} };
     });
   }
 
