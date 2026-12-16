@@ -1,88 +1,93 @@
 (() => {
-  const root = document.querySelector("[data-pizza-game]");
-  if (!root) return;
+  const game = document.querySelector("[data-pizza-game]");
+  if (!game) return;
+
   const scenarios = [
     {
-      area: "01 · CAIXA E ATENDIMENTO",
-      title: "Clientes aguardam no caixa",
-      context: "Na simulação, 6 clientes aguardam atendimento e a fila está crescendo. Há outro atendente disponível. O que você faz?",
-      signals: [["vermelho", "Fila", "6 clientes"], ["amarelo", "Atendimento", "fila crescendo"], ["verde", "Equipe", "apoio disponível"]],
-      choices: [
-        { label: "Chamar apoio e organizar a ordem dos atendimentos", correct: true, reaction: "O time divide o atendimento e mantém a ordem dos clientes. A fila fica visível para acompanhar a situação." },
-        { label: "Ignorar a fila e enviar mais trabalho à cozinha", correct: false, reaction: "A equipe percebe que os clientes continuam esperando no caixa. Volte e use o apoio disponível." },
-        { label: "Atender apenas os últimos clientes da fila", correct: false, reaction: "Quem chegou primeiro continua esperando e o time perde a ordem do atendimento. Volte e reorganize a fila." }
-      ]
+      key: "caixa", label: "CAIXA · 01/03", title: "A fila começou a crescer",
+      brief: "Seis clientes aguardam. Há uma pessoa disponível para ajudar no atendimento.",
+      signals: [["vermelho", "6 na fila"], ["amarelo", "espera aumentando"], ["verde", "apoio disponível"]],
+      options: [
+        { text: "Chamar apoio ao caixa", good: true, message: "A equipe divide o atendimento e organiza a fila. Acompanhe o movimento para ajustar o apoio." },
+        { text: "Deixar a fila sem apoio", good: false, message: "A equipe sinaliza sobrecarga e os clientes continuam aguardando. Revise a decisão." }
+      ],
+      goodEffect: ["CLIENTE", "ATENDIMENTO", "PEDIDO"], badEffect: ["CLIENTE", "ESPERA", "FILA"]
     },
     {
-      area: "02 · COZINHA E FORNO",
-      title: "Hora de montar e assar",
-      context: "Uma pizza de dois sabores está na comanda, com observação de preparo. Há uma vaga no forno. O que fazer?",
-      signals: [["amarelo", "Comanda", "conferir sabores"], ["amarelo", "Observação", "verificar preparo"], ["verde", "Forno", "vaga disponível"]],
-      choices: [
-        { label: "Montar qualquer sabor e colocar no forno", correct: false, reaction: "A equipe identifica que a pizza não corresponde à comanda. Volte e confira os sabores e a observação." },
-        { label: "Conferir a comanda, montar a pizza e acompanhar o forno", correct: true, reaction: "A cozinha confirma os sabores e a observação antes de assar, acompanhando a etapa do pedido." },
-        { label: "Marcar como pronta sem assar", correct: false, reaction: "A expedição receberia uma informação incorreta. Volte, monte a pizza e acompanhe o preparo." }
-      ]
+      key: "cozinha", label: "COZINHA · 02/03", title: "Uma pizza, dois sabores",
+      brief: "A comanda tem dois sabores e uma observação. Existe uma vaga disponível no forno.",
+      signals: [["amarelo", "conferir sabores"], ["amarelo", "há observação"], ["verde", "forno disponível"]],
+      options: [
+        { text: "Conferir e levar ao forno", good: true, message: "A cozinha confere a comanda, monta a pizza e acompanha o preparo no forno." },
+        { text: "Assar sem conferir", good: false, message: "A equipe identifica uma possível troca de sabores. Volte à comanda antes de assar." }
+      ],
+      goodEffect: ["COMANDA", "MONTAGEM", "FORNO"], badEffect: ["COMANDA", "DÚVIDA", "REVISÃO"]
     },
     {
-      area: "03 · EXPEDIÇÃO E ENTREGA",
-      title: "Duas entregas estão prontas",
-      context: "Na simulação, há dois pedidos com destinos diferentes; um tem prazo de entrega mais próximo. Como organizar a saída?",
-      signals: [["amarelo", "Prazo", "uma entrega mais próxima"], ["vermelho", "Destino", "endereços diferentes"], ["verde", "Expedição", "pedidos prontos"]],
-      choices: [
-        { label: "Conferir pedido, endereço e prazo; alinhar a saída", correct: true, reaction: "A equipe de entrega recebe cada pedido conferido e alinhado ao destino e ao prazo informado." },
-        { label: "Entregar qualquer caixa no primeiro endereço", correct: false, reaction: "A equipe percebe o risco de trocar os pedidos. Volte e confira cada caixa com seu destino." },
-        { label: "Enviar primeiro o pedido de prazo mais distante sem checar", correct: false, reaction: "O pedido com prazo mais próximo continua esperando. Volte e alinhe as saídas com os entregadores." }
-      ]
+      key: "entrega", label: "EXPEDIÇÃO · 03/03", title: "Duas caixas, dois destinos",
+      brief: "Os pedidos estão prontos. Um dos prazos está mais próximo e os endereços são diferentes.",
+      signals: [["vermelho", "destinos diferentes"], ["amarelo", "prazo próximo"], ["verde", "caixas prontas"]],
+      options: [
+        { text: "Conferir caixas e destinos", good: true, message: "A equipe confere os pedidos, alinha a saída e considera o prazo antes da entrega." },
+        { text: "Enviar sem conferir", good: false, message: "A equipe alerta para o risco de trocar as caixas. Confira o destino de cada pedido." }
+      ],
+      goodEffect: ["CAIXA", "ROTA", "DESTINO"], badEffect: ["CAIXA", "DÚVIDA", "CONFERIR"]
     }
   ];
-  let step = 0;
-  let locked = false;
-  const find = key => root.querySelector(`[data-game-${key}]`);
-  const area = find("area"), title = find("title"), context = find("context");
-  const signals = find("signals"), choices = find("choices"), feedback = find("feedback"), next = find("next"), progress = find("progress");
-  const hotspots = [...root.querySelectorAll("[data-game-hotspot]")];
-  function paint() {
-    locked = false;
-    root.className = "game-shell";
-    const scenario = scenarios[step];
-    area.textContent = scenario.area;
-    title.textContent = scenario.title;
-    context.textContent = scenario.context;
-    progress.textContent = `${String(step + 1).padStart(2, "0")} / 03`;
-    feedback.textContent = "";
-    feedback.className = "game-feedback";
-    next.hidden = true;
-    signals.replaceChildren(...scenario.signals.map(([color, label, value]) => {
-      const item = document.createElement("div");
-      item.className = `game-signal game-signal--${color}`;
-      const dot = document.createElement("span"); dot.className = "game-signal__dot"; dot.setAttribute("aria-hidden", "true");
-      const text = document.createElement("span");
-      const name = document.createElement("strong"); name.textContent = label;
-      const detail = document.createElement("small"); detail.textContent = `${color.toUpperCase()} · ${value}`;
-      text.append(name, detail); item.append(dot, text); return item;
-    }));
-    choices.replaceChildren(...scenario.choices.map(choice => {
-      const button = document.createElement("button");
-      button.type = "button"; button.className = "game-choice"; button.textContent = choice.label;
-      button.addEventListener("click", () => {
-        if (locked) return;
-        feedback.textContent = (choice.correct ? "Equipe: " : "Equipe sinaliza atenção: ") + choice.reaction;
-        feedback.className = `game-feedback ${choice.correct ? "is-good" : "is-warning"}`;
-        root.className = `game-shell ${choice.correct ? "game-shell--good" : "game-shell--warning"}`;
-        if (choice.correct) {
-          locked = true; choices.querySelectorAll("button").forEach(item => { item.disabled = true; });
-          next.hidden = false; next.textContent = step === scenarios.length - 1 ? "Jogar novamente" : "Próxima situação";
-        }
-      });
-      return button;
-    }));
-    hotspots.forEach((button, index) => {
-      button.setAttribute("aria-pressed", index === step ? "true" : "false");
-    });
+  const el = key => game.querySelector(`[data-game-${key}]`);
+  const scene = el("scene"), panel = el("panel"), area = el("area"), title = el("title"), brief = el("brief");
+  const signals = el("signals"), choices = el("choices"), feedback = el("feedback"), effect = el("effect"), next = el("next");
+  const hotspots = [...game.querySelectorAll("[data-game-hotspot]")];
+  let current = 0, outcome = null;
+
+  function button(text, handler, className) {
+    const item = document.createElement("button");
+    item.type = "button"; item.className = className; item.textContent = text;
+    item.addEventListener("click", handler); return item;
   }
-  hotspots.forEach((button, index) => button.addEventListener("click", () => { step = index; paint(); title.focus(); }));
-  next.addEventListener("click", () => { step = (step + 1) % scenarios.length; paint(); title.focus(); });
-  root.hidden = false;
-  paint();
+  function overview() {
+    outcome = null;
+    game.dataset.stage = "inicio"; game.dataset.outcome = "";
+    panel.hidden = true; el("intro").hidden = false;
+    hotspots.forEach(item => { item.hidden = false; });
+  }
+  function renderStage(index) {
+    current = index; outcome = null;
+    const scenario = scenarios[current];
+    game.dataset.stage = scenario.key; game.dataset.outcome = "";
+    panel.hidden = false; el("intro").hidden = true;
+    hotspots.forEach(item => { item.hidden = true; });
+    area.textContent = scenario.label; title.textContent = scenario.title; brief.textContent = scenario.brief;
+    feedback.textContent = ""; next.hidden = true; effect.replaceChildren();
+    signals.replaceChildren(...scenario.signals.map(([color, text]) => {
+      const node = document.createElement("span"); node.className = `game-signal game-signal--${color}`;
+      node.textContent = `${color.toUpperCase()} · ${text}`; return node;
+    }));
+    choices.replaceChildren(...scenario.options.map(option => button(option.text, () => decide(option), "game-action")));
+    title.focus({ preventScroll: true });
+  }
+  function decide(option) {
+    if (outcome) return;
+    outcome = option.good ? "good" : "bad";
+    game.dataset.outcome = outcome;
+    choices.querySelectorAll("button").forEach(item => { item.disabled = true; });
+    feedback.textContent = `Equipe: ${option.message}`;
+    const words = option.good ? scenarios[current].goodEffect : scenarios[current].badEffect;
+    effect.replaceChildren(...words.map((word, index) => {
+      const token = document.createElement("span");
+      token.className = "game-token"; token.style.animationDelay = `${index * .22}s`;
+      token.textContent = word; return token;
+    }));
+    next.hidden = false;
+    next.textContent = option.good ? (current === scenarios.length - 1 ? "Jogar novamente" : "Próximo setor →") : "Tentar novamente";
+  }
+  hotspots.forEach((item, index) => item.addEventListener("click", () => renderStage(index)));
+  el("back").addEventListener("click", overview);
+  next.addEventListener("click", () => {
+    if (outcome === "bad") renderStage(current);
+    else if (current === scenarios.length - 1) overview();
+    else renderStage(current + 1);
+  });
+  game.hidden = false;
+  overview();
 })();
