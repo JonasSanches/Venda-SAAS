@@ -1,37 +1,57 @@
 .game-section{padding-top:35px;padding-bottom:110px}
-.game-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:30px}
+.game-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:28px}
 .game-heading h2{font:600 clamp(34px,4vw,52px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:14px 0 0;max-width:680px}
 .game-heading h2 em{color:#cf9df0;font-style:normal}
-.game-heading>p{max-width:340px;color:#d8c8db;line-height:1.7;font-size:14px}
-.game-shell{border:1px solid #ffffff2a;background:#20092c;border-radius:12px;overflow:hidden;box-shadow:0 20px 80px #08000d70}
-.game-shell--warning{border-color:#ff747c;box-shadow:0 0 0 3px #ff747c44,0 20px 80px #08000d70}
-.game-shell--good{border-color:#54d6a0;box-shadow:0 0 0 3px #54d6a044,0 20px 80px #08000d70}
-.game-scene{position:relative;aspect-ratio:3/1;background:#220b31}
-.game-scene img{display:block;width:100%;height:100%;object-fit:cover}
-.game-hotspot{position:absolute;border:1px solid #ffe990;background:#ffe15c;color:#2b0a36;border-radius:999px;padding:8px 13px;font:800 12px 'Montserrat',sans-serif;box-shadow:0 4px 18px #1c002c99;cursor:pointer;transition:transform .18s,background .18s}
-.game-hotspot:hover,.game-hotspot:focus-visible,.game-hotspot[aria-pressed=true]{background:#fff4ae;transform:translateY(-4px);outline:2px solid #fff;outline-offset:3px}
-.game-hotspot--1{left:8%;top:61%}.game-hotspot--2{left:32%;top:58%}.game-hotspot--3{left:76%;top:58%}
-.game-console{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:36px;padding:32px;background:linear-gradient(135deg,#30103f,#1b0b28)}
-.game-console small.kicker{display:block}
-.game-title{font:600 clamp(24px,2.6vw,34px)/1.15 'Playfair Display',Georgia,serif;margin:12px 0;color:#fff}
-.game-context{font-size:14px;line-height:1.75;color:#e4d7e8;margin:0 0 20px}
-.game-signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.game-signal{display:flex;gap:9px;padding:12px;border:1px solid #ffffff27;border-radius:7px;background:#ffffff0c}
-.game-signal__dot{width:10px;height:10px;flex:none;margin-top:4px;border-radius:50%;background:#54d6a0}
-.game-signal--amarelo .game-signal__dot{background:#ffd64a}.game-signal--vermelho .game-signal__dot{background:#ff6d74}
-.game-signal strong,.game-signal small{display:block}.game-signal strong{font-size:12px;color:#fff}.game-signal small{font-size:10px;color:#dfd0e2;line-height:1.45;margin-top:5px}
-.game-prompt{font-size:12px;color:#f8d34c;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
-.game-choices{display:grid;gap:8px}
-.game-choice{width:100%;text-align:left;border:1px solid #ffffff32;border-radius:6px;background:#ffffff0a;padding:13px 15px;color:#fff;font:600 13px/1.45 'Montserrat',sans-serif;cursor:pointer}
-.game-choice:hover,.game-choice:focus-visible{border-color:#ffe064;background:#ffffff19;outline:2px solid #ffe064;outline-offset:2px}
-.game-choice:disabled{opacity:.6;cursor:default}
-.game-feedback{min-height:0;margin-top:12px;font-size:13px;line-height:1.6;color:#f7f1f8}
-.game-feedback:not(:empty){padding:12px 14px;border-radius:6px;background:#ffffff0d}
-.game-feedback.is-good{border-left:3px solid #54d6a0}.game-feedback.is-warning{border-left:3px solid #ff747c}
-.game-next{margin-top:12px;border:0;background:#f8d34c;color:#270b32;border-radius:5px;padding:12px 16px;font:800 12px 'Montserrat',sans-serif;cursor:pointer}
-.game-next[hidden]{display:none}
-.game-footnote{font-size:11px;color:#c7b5cd;line-height:1.6;margin:16px 0 0}
+.game-heading>p{max-width:350px;color:#d8c8db;line-height:1.7;font-size:14px}
+.game-shell{position:relative;isolation:isolate;overflow:hidden;min-height:460px;border:1px solid #ffffff2c;background:#20092c;border-radius:12px;box-shadow:0 24px 80px #08000d80;color:white}
+.game-scene{position:absolute;inset:0;background-image:url('/pizzaria-operacao-atendente.webp');background-size:cover;background-position:center;transition:background-size .8s ease,background-position .8s ease,filter .5s}
+.game-shell[data-stage=caixa] .game-scene{background-size:auto 145%;background-position:3% 48%}
+.game-shell[data-stage=cozinha] .game-scene{background-size:auto 150%;background-position:36% 45%}
+.game-shell[data-stage=entrega] .game-scene{background-size:auto 150%;background-position:98% 49%}
+.game-shell:not([data-stage=inicio]) .game-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1c06252b 0%,#1a062b65 42%,#16051cef 76%)}
+.game-shell[data-outcome=bad]{border-color:#ff737a;box-shadow:0 0 0 3px #ff737a55,0 24px 80px #08000d80}
+.game-shell[data-outcome=good]{border-color:#63dda0;box-shadow:0 0 0 3px #63dda055,0 24px 80px #08000d80}
+.game-intro{position:absolute;bottom:0;left:0;right:0;padding:55px 28px 24px;background:linear-gradient(transparent,#170522ed)}
+.game-intro strong{display:block;font:600 clamp(21px,2.6vw,30px) 'Playfair Display',Georgia,serif}
+.game-intro p{margin:7px 0 0;font-size:13px;color:#f0e7f3}
+.game-hotspot{position:absolute;border:1px solid #ffed9c;background:#f9d94f;color:#2b0a36;border-radius:999px;padding:11px 15px;font:800 12px 'Montserrat',sans-serif;box-shadow:0 5px 22px #1c002cbb;cursor:pointer;transition:transform .18s,background .18s}
+.game-hotspot:hover,.game-hotspot:focus-visible{background:#fff4ae;transform:translateY(-4px);outline:2px solid #fff;outline-offset:3px}
+.game-hotspot--1{left:7%;top:54%}.game-hotspot--2{left:34%;top:51%}.game-hotspot--3{right:9%;top:51%}
+.game-panel{position:relative;z-index:2;margin-left:auto;width:min(510px,48%);min-height:460px;box-sizing:border-box;padding:28px 30px 24px;display:flex;flex-direction:column;justify-content:center}
+.game-panel[hidden],.game-intro[hidden],.game-hotspot[hidden],.game-next[hidden]{display:none}
+.game-back{align-self:flex-start;background:transparent;border:0;color:#f7dc63;padding:0;margin-bottom:22px;font:700 12px 'Montserrat',sans-serif;cursor:pointer}
+.game-back:focus-visible,.game-action:focus-visible,.game-next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.game-area{font:800 10px 'Montserrat',sans-serif;letter-spacing:.16em;color:#f8d34c}
+.game-title{font:600 clamp(24px,2.5vw,35px)/1.1 'Playfair Display',Georgia,serif;margin:10px 0;color:#fff}
+.game-brief{font:500 13px/1.6 'Montserrat',sans-serif;color:#eee2ef;margin:0 0 14px}
+.game-signals{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.game-signal{border:1px solid #67d9a277;color:#d6ffe6;background:#0c4d3277;border-radius:999px;padding:6px 9px;font:700 10px 'Montserrat',sans-serif}
+.game-signal--amarelo{border-color:#f8d34c88;color:#fff1a3;background:#5e430e99}.game-signal--vermelho{border-color:#ff808a88;color:#ffd4d7;background:#681b2b99}
+.game-choices{display:flex;flex-wrap:wrap;gap:8px}
+.game-action,.game-next{border:1px solid #ffe27a;border-radius:6px;background:#f8d34c;color:#230a2d;padding:11px 13px;font:800 12px/1.35 'Montserrat',sans-serif;cursor:pointer}
+.game-action:nth-child(2){background:#351444;color:#fff;border-color:#ffffff66}
+.game-action:hover,.game-next:hover{filter:brightness(1.13)}
+.game-action:disabled{opacity:.55;cursor:default}
+.game-feedback{font:600 12px/1.55 'Montserrat',sans-serif;color:#fff;margin-top:10px}
+.game-feedback:empty{display:none}
+.game-next{margin-top:10px;align-self:flex-start}
+.game-effect{position:relative;display:flex;align-items:center;gap:8px;min-height:0;margin-top:12px;padding-top:35px}
+.game-effect:empty{display:none}
+.game-effect:not(:empty):before{content:'●';position:absolute;top:0;left:4px;font-size:25px;line-height:1;animation:game-move 2.5s ease-in-out both;filter:drop-shadow(0 2px 6px #0009)}
+.game-shell[data-stage=caixa] .game-effect:not(:empty):before{content:'🧾'}
+.game-shell[data-stage=cozinha] .game-effect:not(:empty):before{content:'🍕'}
+.game-shell[data-stage=entrega] .game-effect:not(:empty):before{content:'🛵'}
+.game-shell[data-outcome=bad] .game-effect:not(:empty):before{animation-name:game-stop}
+.game-token{opacity:0;display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:4px 8px;border-radius:5px;background:#fff4bd;color:#301036;font:800 9px 'Montserrat',sans-serif;animation:game-arrive .7s ease forwards}
+.game-token:not(:last-child):after{content:'→';margin-left:8px;color:#6c2388}
+.game-shell[data-outcome=bad] .game-token{background:#ffced2;color:#6a1424;animation-name:game-alarm}
+.game-shell[data-outcome=good] .game-token{background:#bcf1cb;color:#174d2f}
+@keyframes game-arrive{0%{opacity:0;transform:translateX(-24px) scale(.9)}100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes game-alarm{0%{opacity:0;transform:translateX(-12px)}45%{opacity:1;transform:translateX(5px)}70%{transform:translateX(-4px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes game-move{0%{opacity:0;transform:translateX(0)}15%{opacity:1}100%{opacity:1;transform:translateX(190px)}}
+@keyframes game-stop{0%{opacity:0;transform:translateX(0)}20%{opacity:1}55%{transform:translateX(65px)}70%{transform:translateX(52px)}85%{transform:translateX(63px)}100%{opacity:1;transform:translateX(58px)}}
+.game-footnote{margin:12px 0 0;font:500 11px/1.55 'Montserrat',sans-serif;color:#cdbcd1}
 .game-noscript{color:#d9c6df}
-@media(max-width:850px){.game-heading{display:block}.game-heading>p{max-width:600px}.game-console{grid-template-columns:1fr;gap:22px}.game-hotspot{font-size:10px;padding:6px 9px}}
-@media(max-width:600px){.game-section{padding-bottom:75px}.game-scene{aspect-ratio:3/1}.game-scene img{object-position:center}.game-hotspot--1{left:2%;top:58%}.game-hotspot--2{left:35%;top:58%}.game-hotspot--3{left:72%;top:58%}.game-console{padding:21px}.game-signals{grid-template-columns:1fr}.game-signal{padding:9px}}
-@media(prefers-reduced-motion:reduce){.game-hotspot{transition:none}}
+@media(max-width:850px){.game-heading{display:block}.game-heading>p{max-width:600px}.game-shell{min-height:420px}.game-panel{width:55%;min-height:420px;padding:22px}.game-hotspot{font-size:10px;padding:8px 10px}}
+@media(max-width:600px){.game-section{padding-bottom:75px}.game-shell{min-height:280px}.game-shell:not([data-stage=inicio]){min-height:650px}.game-shell:not([data-stage=inicio]) .game-scene{background-size:auto 62%;background-repeat:no-repeat;background-position:0 0;background-color:#1a0729}.game-shell[data-stage=cozinha] .game-scene{background-position:34% 0}.game-shell[data-stage=entrega] .game-scene{background-position:100% 0}.game-shell:not([data-stage=inicio]) .game-scene:after{background:linear-gradient(180deg,transparent,#1a0729 53%,#1a0729 100%)}.game-panel{width:auto;min-height:650px;padding:200px 20px 22px;justify-content:flex-end}.game-intro{padding:40px 18px 18px}.game-hotspot--1{left:2%;top:45%}.game-hotspot--2{left:35%;top:45%}.game-hotspot--3{right:2%;top:45%}}
+@media(prefers-reduced-motion:reduce){.game-scene,.game-hotspot{transition:none}.game-token,.game-effect:not(:empty):before{animation:none;opacity:1}}
