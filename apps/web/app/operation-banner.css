@@ -1,0 +1,13 @@
+.operation-illustration{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/1;min-height:180px;max-height:340px;border-radius:20px;margin:18px 0 22px;background:#1b092b;box-shadow:0 16px 48px #1a062f24}
+.operation-illustration__art{position:absolute;inset:-3%;background:url('/pizzaria-operacao-banner.webp') center/cover no-repeat;animation:operation-drift 22s ease-in-out infinite alternate;will-change:transform}
+.operation-illustration__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#150322 90%);pointer-events:none}
+.operation-illustration__route{position:absolute;inset:auto 2% 2%;height:23%;pointer-events:none}
+.operation-illustration__route svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffd74b)}
+.operation-illustration__track{fill:none;stroke:#ffe885;stroke-opacity:.25;stroke-width:1.5}
+.operation-illustration__flow{fill:none;stroke:#ffe885;stroke-width:3;stroke-linecap:round;stroke-dasharray:18 980;animation:operation-flow 9s linear infinite}
+.operation-illustration__spark{fill:#ffe984;animation:operation-spark 3s ease-in-out infinite}
+@keyframes operation-drift{from{transform:scale(1)}to{transform:scale(1.06) translateX(-1%)}}
+@keyframes operation-flow{to{stroke-dashoffset:-998}}
+@keyframes operation-spark{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:640px){.operation-illustration{aspect-ratio:3/1;min-height:0;border-radius:14px}.operation-illustration__art{background-position:center;background-size:cover}}
+@media(prefers-reduced-motion:reduce){.operation-illustration__art,.operation-illustration__flow,.operation-illustration__spark{animation:none}}
