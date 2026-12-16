@@ -1,5 +1,5 @@
 .operation-illustration{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/1;min-height:180px;max-height:340px;border-radius:20px;margin:18px 0 22px;background:#1b092b;box-shadow:0 16px 48px #1a062f24}
-.operation-illustration__art{position:absolute;inset:-3%;background:url('/pizzaria-operacao-realista.webp') center/cover no-repeat;animation:operation-drift 22s ease-in-out infinite alternate;will-change:transform}
+.operation-illustration__art{position:absolute;inset:-3%;background:url('/pizzaria-operacao-atendente.webp') center/cover no-repeat;animation:operation-drift 22s ease-in-out infinite alternate;will-change:transform}
 .operation-illustration__shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#150322 90%);pointer-events:none}
 .operation-illustration__route{position:absolute;inset:auto 2% 2%;height:23%;pointer-events:none}
 .operation-illustration__route svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #ffd74b)}
