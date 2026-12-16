@@ -60,3 +60,56 @@ summary:after{color:#ffdc42}
 footer{background:#0a0414}
 .footer p{color:#c7b6d5}
 @media(max-width:600px){.hero h1{font-size:clamp(54px,13vw,76px)}.product{padding-top:165px;transform:none}.pizza-art{width:210px;height:210px;top:-30px;right:-4px}.section h2,.plans-section h2{letter-spacing:-1px}}
+
+/* Direção autoral: noite de forno, movimento e hospitalidade. */
+:root{--ink:#f8f2ec;--cream:#16051f;--gold:#f7d74b}
+body{background:#16051f;color:#faf5ee}
+.wrap{max-width:1360px;padding-left:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
+.header{height:88px;border-bottom:1px solid #ffffff1c}
+.brand{font-family:'Montserrat',sans-serif;letter-spacing:-1.5px;font-weight:800;font-size:21px}
+.brand span{border-radius:50%;background:#f8d34c;color:#2b0d38}
+.brand b{color:#f8d34c}
+.header nav a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e4d7e5}
+.header-cta{color:#f8d34c;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.hero{position:relative;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,84px);padding-top:72px;padding-bottom:86px}
+.eyebrow,.kicker{font:700 10px 'Montserrat',sans-serif;letter-spacing:.2em;color:#f8d34c}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,7.3vw,112px);letter-spacing:.015em;line-height:.9;margin:28px 0}
+.hero h1 em{color:#f8d34c}
+.hero-copy>p{font-size:15px;line-height:1.85;max-width:390px;color:#d7c7d9}
+.actions{gap:26px;margin-top:34px}
+.button{background:#f8d34c;color:#230a2d;border-radius:4px;box-shadow:none;letter-spacing:.01em}
+.button:hover{background:#ffe981}
+.text-link{color:#eee1ee}
+.hero-note{font:500 11px 'Montserrat',sans-serif;letter-spacing:.03em;color:#c9b9cb}
+.product{transform:none;min-width:0;padding:clamp(260px,27vw,380px) 22px 22px;border-radius:4px;border:1px solid #ffffff23;background:#280934;box-shadow:0 30px 100px #08000d88}
+.product:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,#28093455 42%,#280934 62%);z-index:1;pointer-events:none}
+.pizza-art{position:absolute;inset:0 auto auto 0;width:100%;height:clamp(300px,32vw,440px);object-fit:cover;object-position:center;filter:none}
+.product-head,.product-label,.columns,.product-footer{z-index:2}
+.product-head h2{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:700}
+.product-head small,.product-label{color:#d3bdd5}
+.live{background:#f8d34c;color:#2a1033}
+.column{border-radius:2px;background:#1a0827bd;border-color:#ffffff1c}
+.ticket{background:#4b2059;border-radius:2px}
+.ticker{background:#f8d34c;color:#260d30}
+.ticker .wrap{min-height:56px}
+.section{padding-top:120px;padding-bottom:120px}
+.section h2,.plans-section h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.035em}
+.section h2 em,.plans-section h2 em{color:#cf9df0}
+.section-head>p,.faq>div>p{color:#cdbdce}
+.features{gap:0;border-top:1px solid #ffffff30;border-bottom:1px solid #ffffff30}
+.features article{background:transparent;border:0;border-right:1px solid #ffffff24;border-radius:0;box-shadow:none;padding:30px 34px 38px}
+.features article:last-child{border-right:0}
+.features h3{font:600 25px 'Playfair Display',Georgia,serif;letter-spacing:-.03em;line-height:1.2;margin-top:70px}
+.features p,.note{color:#cbb8cd}
+.icon{color:#bda3c1}.icon span{color:#f8d34c}
+.plans-section{background:radial-gradient(circle at 82% 10%,#6f308b 0,transparent 38%),linear-gradient(130deg,#300e43,#4a195b 55%,#210b32);border-color:#ffffff1c}
+.plan{border-radius:4px;background:#21092ebd;padding:34px}
+.plan.featured{background:#f4d54d;color:#291032}
+.plan h3{font:600 30px 'Playfair Display',Georgia,serif;letter-spacing:-.04em}
+.price{font-family:'Oswald',sans-serif;letter-spacing:-1px}
+.plan-link{border-radius:2px}
+.faq{gap:clamp(40px,8vw,120px)}
+.faq .questions details{border-color:#ffffff2a}
+.footer{min-height:140px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:52px}.product{padding-top:310px}.pizza-art{height:370px}.features article{padding:24px 18px}.features h3{font-size:21px}}
+@media(max-width:600px){.header{height:72px}.hero{padding-bottom:64px}.hero h1{font-size:clamp(66px,17vw,90px)}.product{padding-top:250px}.pizza-art{width:100%;height:310px;top:0;right:auto}.features{display:block}.features article{border-right:0;border-bottom:1px solid #ffffff24;padding:26px 0}.features article:last-child{border-bottom:0}.features h3{margin-top:25px}.section,.plans-section{padding-top:75px;padding-bottom:75px}}
