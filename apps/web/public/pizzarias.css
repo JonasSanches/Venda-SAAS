@@ -114,3 +114,10 @@ body{background:#16051f;color:#faf5ee}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:52px}.product{padding-top:310px}.pizza-art{height:370px}.features article{padding:24px 18px}.features h3{font-size:21px}}
 @media(max-width:600px){.header{height:72px}.hero{padding-bottom:64px}.hero h1{font-size:clamp(66px,17vw,90px)}.product{padding-top:250px}.pizza-art{width:100%;height:310px;top:0;right:auto}.features{display:block}.features article{border-right:0;border-bottom:1px solid #ffffff24;padding:26px 0}.features article:last-child{border-bottom:0}.features h3{margin-top:25px}.section,.plans-section{padding-top:75px;padding-bottom:75px}}
 
+
+/* Praia violeta: fundo decorativo e contraste da navegação e dos textos. */
+body{background:#100d29 url('/praia-violeta.jpg') center top / cover fixed no-repeat;color:#f8f5ff}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(11,9,35,.92),rgba(30,14,54,.76) 55%,rgba(25,12,46,.78))}
+.header nav a,.header-cta,.brand,.hero-copy>p,.hero-note,.section-head>p,.faq>div>p{color:#f7f3ff}
+.header-cta{border-color:#e8d2fa}.hero h1 em,.section h2 em{color:#e2c5f4}.eyebrow,.kicker{color:#ffd06c}.text-link{color:#fff}.features article{color:#10233b}.note{color:#e6d9ef}.faq details p{color:#e5d5ec}.footer .brand{color:#fff}
+@media(max-width:850px){body{background-attachment:scroll}}
