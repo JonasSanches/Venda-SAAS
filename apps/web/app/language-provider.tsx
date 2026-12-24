@@ -418,6 +418,8 @@ const english: Record<string, string> = {
   "Locadoras de veículos": "Vehicle rental companies",
   "Adapte cadastros, cobranças, responsáveis e filiais ao processo da sua operação.": "Adapt records, payments, owners and branches to your operational process.",
   "Imobiliárias e corretores": "Real estate agencies and brokers",
+  "Apresente imóveis com experiências interativas em 3D para seus clientes.": "Present properties to your clients with interactive 3D experiences.",
+  "Conheça o Omega3D →": "Explore Omega3D →",
   "Centralize imóveis, empreendimentos, clientes, corretores, visitas e propostas para acompanhar cada oportunidade até o fechamento.": "Centralize properties, developments, clients, brokers, visits and proposals to track every opportunity through closing.",
   "Estamparias": "Print shops",
   "Estamparias e personalizados": "Print shops and custom products",
