@@ -131,4 +131,5 @@ main[data-theme="blue"] .content :is(button, a):focus-visible { outline: 2px sol
   border-radius: 10px;
 }
 .brand-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
-main[data-theme]>aside>.brand .brand-symbol { width: 38px; height: 38px; background: #f6faff; border-radius: 10px; }
+main[data-theme]>aside>.brand .brand-symbol { width: 40px; height: 40px; padding: 0; background: transparent; border: 0; border-radius: 0; }
+main[data-theme]:not([data-theme="white"])>aside>.brand .brand-symbol img { filter: drop-shadow(0 0 4px #2b86c480); }
