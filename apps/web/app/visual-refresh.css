@@ -1,0 +1,93 @@
+/* Uma linguagem visual compartilhada para as áreas públicas e operacionais. */
+.public-home {
+  --public-blue: #164485;
+  --public-accent: #f1b932;
+  background: #fff;
+}
+.public-home > .login-commercial {
+  position: relative;
+  gap: clamp(24px, 5vw, 65px);
+  align-items: center;
+  background: #fff;
+  padding: clamp(34px, 5vw, 68px) 24px;
+}
+.public-home .login-offer { color: #142845; }
+.public-home .login-offer .brand.dark { color: #142845; }
+.public-home .login-offer > small { color: #16599b; }
+.public-home .login-offer h1 { color: #142845; font-size: clamp(34px, 4.1vw, 54px); line-height: 1.05; }
+.public-home .login-offer > p, .public-home .login-offer ul { color: #425775; }
+.public-home .free-trial-call { background: #f9f2df; border-color: #e6ca88; }
+.public-home .free-trial-call strong { color: #76520c; }
+.public-home .free-trial-call span { color: #34455c; }
+.public-home .free-trial-call a { background: #153f79; color: #fff; }
+.public-home .login-commercial > form { border: 1px solid #cbdced; border-radius: 18px; box-shadow: 0 20px 45px #06172d35; }
+.public-home .login-commercial > form > button { background: #1766ac; }
+.public-home .login-commercial > form a { color: #16599b; }
+.public-home .public-header .header-login { background: #164485; }
+.public-home .public-header { border-bottom-color: #e0e8f0; }
+.public-home .public-header nav a:hover { color: #1766ac; }
+.public-home .section-heading h2, .public-home .control-highlight h2, .public-home .public-faq h2 { color: #142845; }
+.public-home .section-heading > small, .public-home .control-highlight > div > small { color: #17599e; }
+.public-home .segment-grid article { border-radius: 16px; box-shadow: 0 8px 24px #163a670b; }
+.public-home .segment-grid article:hover { border-color: #9dbddd; }
+.public-home .segment-grid span { color: #17599e; }
+.public-home .operation-section { background: #f1f6fb; border-color: #d5e3f0; }
+.public-home .operation-flow article { border: 1px solid #dbe7f1; }
+.public-home .operation-flow article > b { background: #1d6bae; }
+.public-home :is(a, button):focus-visible { outline: 3px solid #2478c4; outline-offset: 3px; }
+
+/* Painel baseado em cartões, mantendo indicadores ligados aos dados existentes. */
+main[data-theme="blue"] .executive-metrics { gap: 12px; }
+main[data-theme="blue"] .executive-metrics article {
+  border-radius: 14px;
+  padding: 16px;
+  background: #102c49 !important;
+  border-color: #2b5579;
+}
+main[data-theme="blue"] .metric-card-heading span { color: #c2d7ea; font-size: 11px; }
+main[data-theme="blue"] .executive-metrics strong { color: #f5f9ff; font-size: clamp(20px, 1.5vw, 25px); }
+main[data-theme="blue"] .executive-chart,
+main[data-theme="blue"] .executive-alerts { border-radius: 16px; background: #102c49; border-color: #2b5579; }
+main[data-theme="blue"] .executive-analysis h2 { color: #f5f9ff; }
+main[data-theme="blue"] .executive-analysis p { color: #b8cee3; }
+main[data-theme="blue"] .modules article { border-radius: 12px; }
+main[data-theme="blue"] .content > header { gap: 14px; }
+main[data-theme="blue"] > aside nav button { border-radius: 9px; }
+main[data-theme="blue"] :is(.cash-summary article, .cash-actions form, .pdv-scanner, .pdv aside.cart, .stock-form, .product-form, .user-form, .branch-form, .fiscal-grid form, .pizzeria-panel > header) {
+  border-radius: 14px;
+}
+main[data-theme="blue"] :is(input, select, textarea):focus-visible {
+  outline: 2px solid #74c7ff;
+  outline-offset: 2px;
+}
+main[data-theme="blue"] .content :is(label, .pdv-scanner label, .cart label) { color: #c5d8eb; }
+main[data-theme="blue"] .content :is(input, textarea)::placeholder { color: #a2b8ce; opacity: 1; }
+main[data-theme="blue"] .pdv-scanner .secondary { color: #9edaff !important; border-color: #5385aa !important; }
+main[data-theme="blue"] :is(.table, .pdv-product-tile, .stock-product-card, .pizza-kds-column article, .theme-option) { border-radius: 12px; }
+.signup-page { background: #fff; }
+.signup-page .signup-card { border-radius: 18px; box-shadow: 0 16px 42px #163a6710; }
+@media (max-width: 850px) {
+  .public-home > .login-commercial { padding: 26px 20px 34px; }
+  .public-home .login-offer h1 { font-size: clamp(30px, 7vw, 42px); }
+}
+@media (max-width: 520px) {
+  .public-home > .login-commercial { padding: 22px 14px 30px; }
+  main[data-theme="blue"] .executive-metrics article { padding: 14px; }
+}
+
+/* Marca aplicada na prévia pública e no acesso interno. */
+.public-logo .brand-symbol, .brand .brand-symbol, .signup-brand .brand-symbol, .help-brand .brand-symbol,
+.digital-brand .brand-symbol, .member-brand .brand-symbol, .seo-brand .brand-symbol,
+.pix-verifier-header .brand-symbol, [class*="estadia_brand"] .brand-symbol {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  background: #f6faff;
+  border: 1px solid #cbdbea;
+  border-radius: 10px;
+}
+.brand-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
+main[data-theme]>aside>.brand .brand-symbol { width: 38px; height: 38px; background: #f6faff; border-radius: 10px; }

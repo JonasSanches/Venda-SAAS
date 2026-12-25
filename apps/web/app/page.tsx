@@ -2,7 +2,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { OmegaCredit } from "./omega-credit";
 import { ErpSurvey } from "./erp-survey";
-import { BrandName } from "./brand-name";
+import { BrandName, BrandSymbol } from "./brand-name";
 import { GarmentStudio } from "./garment-studio";
 import { TransportationRecovery } from "./transportation-recovery";
 import { Pizzeria } from "./pizzeria";
@@ -361,7 +361,7 @@ export default function Home() {
       </button>
       <aside ref={dockRef} className={`mobile-dock ${dockOpen ? "is-open" : "is-closed"}`} onPointerDown={dockOpen ? resetDockTimer : undefined} onScroll={dockOpen ? resetDockTimer : undefined} onFocus={dockOpen ? resetDockTimer : undefined}>
         <div className="brand">
-          {session.tenant.logoDataUrl ? <img className="tenant-logo" src={session.tenant.logoDataUrl} alt={`Logo de ${session.tenant.name}`} /> : <><span>V</span> <BrandName /> <OmegaCredit /></>}
+          {session.tenant.logoDataUrl ? <img className="tenant-logo" src={session.tenant.logoDataUrl} alt={`Logo de ${session.tenant.name}`} /> : <><BrandSymbol /> <BrandName /> <OmegaCredit /></>}
         </div>
         <nav id="main-navigation" aria-label="Navegação principal" inert={mobileViewport && !dockOpen}>
           {pagesFor(session.user.roles, session.tenant.segment).map((name) => (
@@ -615,7 +615,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
       <header className="public-header">
         <div className="public-brand">
           <a className="public-logo" href="/">
-            <span>V</span>
+            <BrandSymbol />
             <BrandName />
           </a>
           <OmegaCredit />
@@ -635,7 +635,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
       <div className="login login-commercial">
         <section className="login-offer">
           <div className="brand dark">
-            <span>V</span> <BrandName /> <OmegaCredit />
+            <BrandSymbol /> <BrandName /> <OmegaCredit />
           </div>
         <small>VENDA+ • CONTROLE MAIS • DECIDA MELHOR</small>
           <h1>Seu negócio vendendo rápido, com caixa e estoque sob controle.</h1>
@@ -670,7 +670,7 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
         </section>
         <form id="entrar" onSubmit={submit}>
           <div className="brand dark">
-            <span>V</span> <BrandName /> <OmegaCredit />
+            <BrandSymbol /> <BrandName /> <OmegaCredit />
           </div>
           <h1>Entre na sua conta</h1>
           <p>Acesse a operação da sua empresa.</p>
@@ -834,6 +834,10 @@ function Overview({
         <span>Vendas realizadas no PDV baixam o estoque automaticamente.</span>
       </div>
       {dashboardError&&<div className="error">Não foi possível atualizar os indicadores: {dashboardError}</div>}
+      {dashboard&&<section className="executive-analysis" aria-label="Análise operacional dos últimos sete dias">
+        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita e resultado dos últimos 7 dias</h2><p>Resultado bruto: vendas menos custo dos produtos vendidos.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><RevenueLineChart values={data.revenueTrend} results={dashboard.grossResultTrend}/></article>
+        <article className="executive-alerts"><header><div><small>ACOMPANHAMENTO</small><h2>Pontos de atenção</h2><p>Situação da filial selecionada.</p></div></header><ul><li><span>Produtos com estoque baixo</span><strong>{data.stockRisk}</strong></li><li><span>Entregas fora do prazo</span><strong>{data.lateDeliveries}</strong></li><li><span>Caixas com divergência hoje</span><strong>{data.cashDivergenceCount}</strong></li><li><span>Notas rejeitadas hoje</span><strong>{data.rejectedInvoices}</strong></li></ul></article>
+      </section>}
       <div className={`executive-metrics ${dashboard?"":"loading"}`} aria-busy={!dashboard}>
         {cards.map(card => (
           <article key={card.id} className={card.tone}>
@@ -843,10 +847,6 @@ function Overview({
           </article>
         ))}
       </div>
-      {dashboard&&<section className="executive-analysis" aria-label="Análise operacional dos últimos sete dias">
-        <article className="executive-chart"><header><div><small>DESEMPENHO DA FILIAL</small><h2>Receita e resultado dos últimos 7 dias</h2><p>Resultado bruto: vendas menos custo dos produtos vendidos.</p></div><strong>{money(data.revenueTrend.reduce((sum,value)=>sum+value,0))}</strong></header><RevenueLineChart values={data.revenueTrend} results={dashboard.grossResultTrend}/></article>
-        <article className="executive-alerts"><header><div><small>ACOMPANHAMENTO</small><h2>Pontos de atenção</h2><p>Situação da filial selecionada.</p></div></header><ul><li><span>Produtos com estoque baixo</span><strong>{data.stockRisk}</strong></li><li><span>Entregas fora do prazo</span><strong>{data.lateDeliveries}</strong></li><li><span>Caixas com divergência hoje</span><strong>{data.cashDivergenceCount}</strong></li><li><span>Notas rejeitadas hoje</span><strong>{data.rejectedInvoices}</strong></li></ul></article>
-      </section>}
       <div className="modules">
         {[
           ["PDV", "Realize uma venda"],

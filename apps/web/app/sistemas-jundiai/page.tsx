@@ -1,3 +1,4 @@
+import { BrandSymbol } from "../brand-name";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function SistemasJundiaiPage() {
   };
   return <main className="seo-landing">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <nav className="seo-nav"><a href="/" className="seo-brand"><i>V</i><b>Venda<span>+</span></b></a><div><a href="/biblioteca">Biblioteca</a><a href="/cadastro" className="seo-nav-cta">Cadastro grátis</a></div></nav>
+    <nav className="seo-nav"><a href="/" className="seo-brand"><BrandSymbol /><b>Venda<span>+</span></b></a><div><a href="/biblioteca">Biblioteca</a><a href="/cadastro" className="seo-nav-cta">Cadastro grátis</a></div></nav>
     <section className="seo-hero">
       <div><small>SISTEMAS PARA EMPRESAS EM JUNDIAÍ E REGIÃO</small><h1>Venda, estoque e atendimento funcionando como uma só operação.</h1><p>O Venda+ organiza a rotina de restaurantes, pizzarias, adegas, empresas de moda e negócios que precisam de um sistema feito para sua realidade.</p><div className="seo-actions"><a href="/cadastro">Criar cadastro gratuito <span>→</span></a><a className="outline" href="#solucoes">Ver soluções</a></div><p className="seo-note">Sem cobrança nesta fase inicial.</p></div>
       <aside className="seo-dashboard" aria-label="Visão resumida do sistema"><header><span>VENDA+ · HOJE</span><b>Operação em movimento</b></header><div className="seo-metrics"><span><small>Pedidos</small><b>48</b><em>+18%</em></span><span><small>Estoque</small><b>1.284</b><em className="ok">em dia</em></span><span><small>Atendimento</small><b>12 min</b><em className="gold">média</em></span></div><div className="seo-lines"><i /><i /><i /><i /><i /><i /></div><footer><b>Vendas, estoque e clientes</b><span>em uma visão clara</span></footer></aside>

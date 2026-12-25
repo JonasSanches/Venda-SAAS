@@ -3,6 +3,7 @@ import "./styles.css";
 import "./functional.css";
 import "./preview-fixes.css";
 import "./dashboard.css";
+import "./visual-refresh.css";
 import { LanguageProvider } from "./language-provider";
 import { ChatAssistant } from "./chat-assistant";
 import { VisitorTracker } from "./visitor-tracker";
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
+    icon: [{ url: "/vendamais-simbolo.png", type: "image/png" }],
+    shortcut: "/vendamais-simbolo.png",
   },
   manifest: "/manifest.webmanifest",
 };

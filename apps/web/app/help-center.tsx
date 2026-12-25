@@ -1,4 +1,5 @@
 import { RealScreens } from "./real-screens";
+import { BrandSymbol } from "./brand-name";
 
 type HelpCenterProps = { segment?: string; embedded?: boolean };
 
@@ -29,7 +30,7 @@ const segmentGuide: Record<string, { title: string; text: string }> = {
 export function HelpCenter({ segment, embedded = false }: HelpCenterProps) {
   const segmentContent = segment ? segmentGuide[segment] : undefined;
   return <section className={`help-center ${embedded ? "help-center-embedded" : ""}`}>
-    {!embedded && <header className="help-public-header"><a href="/" className="help-brand"><i>V</i><b>Venda<span>+</span></b></a><a href="/">Entrar no sistema</a></header>}
+    {!embedded && <header className="help-public-header"><a href="/" className="help-brand"><BrandSymbol /><b>Venda<span>+</span></b></a><a href="/">Entrar no sistema</a></header>}
     <section className="help-hero"><div><small>AJUDA E TREINAMENTO</small><h1>Aprenda a operar com clareza.</h1><p>Guias simples para sua equipe vender, controlar e decidir melhor no Venda+.</p><div className="help-hero-actions"><a href="#primeiros-passos">Começar pelo básico</a><a href="#ajuda-rapida">Resolver uma dúvida</a></div></div><aside><b>6</b><span>rotinas essenciais para começar</span><em>Use uma tarefa por vez.</em></aside></section>
     <section id="primeiros-passos" className="help-section"><header><small>PRIMEIROS PASSOS</small><h2>O que sua equipe precisa fazer primeiro</h2><p>Cadastre a base da operação antes de vender: filial, pessoas, produtos, estoque e caixa.</p></header><div className="help-task-grid">{dailyTasks.map(([number, title, text])=><article key={number}><small>{number}</small><h3>{title}</h3><p>{text}</p></article>)}</div></section>
     <section className="help-system-tour" aria-labelledby="system-tour-title"><header><small>TELAS DO VENDA+</small><h2 id="system-tour-title">Veja como usar as telas do sistema.</h2><p>As imagens mostram o Venda+ com dados de uma empresa fictícia. Selecione uma imagem para vê-la em tamanho maior; alguns rótulos estão em português e inglês.</p></header><RealScreens includePizzeria={segment === "PIZZERIA"} /></section>

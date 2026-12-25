@@ -1,4 +1,5 @@
 "use client";
+import { BrandSymbol } from "../../brand-name";
 
 import { FormEvent, useMemo, useState } from "react";
 import "./pix-verifier.css";
@@ -90,7 +91,7 @@ export default function PixVerifierPage() {
   }
 
   return <main className="pix-verifier-page">
-    <header className="pix-verifier-header"><a href="/" aria-label="Ir para a página inicial do Venda+"><span>V</span><b>Venda<span>+</span></b></a><a href="/" className="pix-verifier-back">Voltar ao Venda+</a></header>
+    <header className="pix-verifier-header"><a href="/" aria-label="Ir para a página inicial do Venda+"><BrandSymbol /><b>Venda<span>+</span></b></a><a href="/" className="pix-verifier-back">Voltar ao Venda+</a></header>
     <section className="pix-verifier-shell" aria-labelledby="pix-verifier-title">
       <div className="pix-verifier-copy"><small>VERIFICAÇÃO DE PIX</small><h1 id="pix-verifier-title">Confira quem aparece no código Pix antes de pagar.</h1><p>Cole o código “Pix copia e cola”. A leitura acontece neste dispositivo e não é salva pelo Venda+.</p><ul><li><b>Nome do recebedor</b><span>lido do campo oficial presente no código.</span></li><li><b>Validação de integridade</b><span>confere o checksum do padrão BR Code.</span></li><li><b>Sem login</b><span>acesso direto para conferência rápida.</span></li></ul></div>
       <form className="pix-verifier-form" onSubmit={verify}>

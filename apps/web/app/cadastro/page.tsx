@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { OmegaCredit } from "../omega-credit";
-import { BrandName } from "../brand-name";
+import { BrandName, BrandSymbol } from "../brand-name";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3101/api";
 const dataUrl = (file: File) => new Promise<string>((resolve, reject) => {
@@ -36,7 +36,7 @@ export default function Cadastro() {
     } catch { setLoading(false); setMsg("Cadastro criado com sucesso. Entre com seu e-mail e senha."); }
   }
   return <div className="signup-page">
-    <header className="signup-header"><a className="signup-brand" href="/"><i>V</i><b><BrandName /></b><OmegaCredit /></a><nav aria-label="Navegação do cadastro"><a href="/#recursos">Recursos</a><a href="/#como-funciona">Como funciona</a><a href="/biblioteca">Biblioteca</a><a className="signup-login" href="/">Entrar</a></nav></header>
+    <header className="signup-header"><a className="signup-brand" href="/"><BrandSymbol /><b><BrandName /></b><OmegaCredit /></a><nav aria-label="Navegação do cadastro"><a href="/#recursos">Recursos</a><a href="/#como-funciona">Como funciona</a><a href="/biblioteca">Biblioteca</a><a className="signup-login" href="/">Entrar</a></nav></header>
     <main className="signup-main">
       <section className="signup-copy" aria-labelledby="signup-title"><small>VENDA+ · CADASTRO GRATUITO</small><h1 id="signup-title">Sua empresa organizada desde o primeiro acesso.</h1><p>Cadastre-se, entre no sistema e acompanhe vendas, caixa, estoque e operação em um único lugar.</p><ul><li>Cadastro e ativação imediatos</li><li>Acesso no computador e no celular</li><li>Dados separados para cada empresa</li></ul><figure className="signup-preview"><figcaption><span>Painel de gestão</span><b>Visão clara da sua operação</b></figcaption><img src="/erp-system-preview.jpg" alt="Tela de painel administrativo com indicadores, gráficos e documentos" /></figure></section>
       <form className="signup-card" onSubmit={submit}><small>COMECE AGORA</small><h2>Crie sua conta</h2><p>Preencha os dados abaixo. Seu acesso é ativado automaticamente.</p>{msg && <div className="notice">{msg}</div>}
@@ -45,6 +45,6 @@ export default function Cadastro() {
         <button disabled={loading}>{loading ? "Criando acesso..." : "Criar cadastro gratuito"}</button><a className="signup-back" href="/">Já tenho acesso — entrar</a>
       </form>
     </main>
-    <footer className="signup-footer"><div><a className="signup-brand" href="/"><i>V</i><b><BrandName /></b></a><p>Gestão simples para a operação real da sua empresa.</p></div><div><b>Acesso</b><a href="/">Entrar</a><a href="/cadastro">Criar cadastro</a></div><div><b>Ajuda</b><a href="https://wa.me/5511978436640" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="/privacidade">Privacidade</a></div><small>© {new Date().getFullYear()} Venda+. Todos os direitos reservados.</small></footer>
+    <footer className="signup-footer"><div><a className="signup-brand" href="/"><BrandSymbol /><b><BrandName /></b></a><p>Gestão simples para a operação real da sua empresa.</p></div><div><b>Acesso</b><a href="/">Entrar</a><a href="/cadastro">Criar cadastro</a></div><div><b>Ajuda</b><a href="https://wa.me/5511978436640" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="/privacidade">Privacidade</a></div><small>© {new Date().getFullYear()} Venda+. Todos os direitos reservados.</small></footer>
   </div>;
 }
