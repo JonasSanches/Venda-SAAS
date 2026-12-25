@@ -11,7 +11,7 @@ export function RealScreens({ includePizzeria = false, websitePreview = false }:
   const visibleScreens = includePizzeria ? [...screens, {
     file: "pizzaria", title: "Pizzaria", text: "Monte pizzas por tamanho e sabor, acrescente bordas e acompanhe os pedidos na produção.", action: "Confira a comanda e envie o pedido para a cozinha.",
   }] : screens;
-  return <div className={styles.gallery}>
+  return <div className={`${styles.gallery} ${websitePreview ? styles.websitePreview : ""}`}>
     {visibleScreens.map((screen, index) => <article className={styles.card} key={screen.file}>
       <a className={styles.imageLink} href={`/telas-reais/${websitePreview && screen.file === "pdv" ? "pdv-site" : screen.file}.png`} target="_blank" rel="noreferrer" aria-label={`Abrir imagem da tela ${screen.title} em tamanho original`}>
         <img src={`/telas-reais/${websitePreview && screen.file === "pdv" ? "pdv-site" : screen.file}.png`} alt={websitePreview && screen.file === "pdv" ? "Ilustração baseada na tela de venda do Venda+, com imagens de produtos ajustadas" : `Tela real de ${screen.title} no ambiente de demonstração do Venda+`} loading="lazy" />
