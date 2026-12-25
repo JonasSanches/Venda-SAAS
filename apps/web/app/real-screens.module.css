@@ -5,6 +5,17 @@
 .imageLink:focus-visible{outline:3px solid #f5bd22;outline-offset:-3px}
 .websitePreview .imageLink{margin:12px 12px 0;padding:6px;border:1px solid #27577f;border-radius:12px;background:#0d2d4c}
 .websitePreview .imageLink img{border-radius:7px;background:#071d34}
+.websitePreview button.imageLink{width:calc(100% - 24px);cursor:pointer;text-align:left}
+.viewHint{position:absolute;right:18px;bottom:18px;padding:8px 11px;border:1px solid #ffffff55;border-radius:8px;background:#071d34df;color:#fff;font-size:12px;font-weight:700;line-height:1;opacity:0;transition:opacity .2s}
+.imageLink:hover .viewHint,.imageLink:focus-visible .viewHint{opacity:1}
+.dialog{position:fixed;inset:0;width:min(1280px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #345c80;border-radius:18px;background:#091e33;color:#edf5ff;box-shadow:0 30px 100px #0009;overflow:auto}
+.dialog::backdrop{background:#020c18cf;backdrop-filter:blur(5px)}
+.dialogContent{padding:20px}
+.dialogHeader{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.dialogHeader small{color:#75bfff;font-size:11px;font-weight:800;letter-spacing:.12em}.dialogHeader h2{margin:5px 0 0;color:#fff;font-size:24px;line-height:1.2}
+.closeButton{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #426481;border-radius:50%;background:#183b59;color:#fff;font-size:27px;cursor:pointer}
+.imageViewport{overflow:auto;max-height:55dvh;border:1px solid #345c80;border-radius:12px;background:#07182b;line-height:0}.imageViewport img{display:block;width:100%;height:auto}.imageViewport.zoomed img{width:190%;max-width:none}
+.dialogDetails{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:16px}.dialogDetails p{margin:0 0 8px;color:#d1e1ef;font-size:14px;line-height:1.5}.dialogDetails strong{color:#fff;font-size:13px}.dialogDetails small{display:block;margin-top:8px;color:#a9c1d6;font-size:11px}.dialogControls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:none}.dialogControls button{min-height:42px;padding:9px 13px;border:1px solid #426481;border-radius:8px;background:#173b5a;color:#fff;font-size:13px;font-weight:700;cursor:pointer}.dialogControls button:hover,.closeButton:hover{background:#24547b}.dialogControls button:focus-visible,.closeButton:focus-visible{outline:3px solid #ffc33e;outline-offset:2px}
+@media(max-width:700px){.dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.dialogContent{padding:14px}.dialogHeader h2{font-size:20px}.imageViewport{max-height:45dvh}.imageViewport.zoomed img{width:260%}.dialogDetails{display:grid;gap:14px}.dialogControls{justify-content:space-between}.dialogControls button{padding:9px 11px}.viewHint{opacity:1}}
 .copy{display:grid;gap:8px;padding:20px 22px;color:#142b48}.copy small{font-size:10px;font-weight:800;letter-spacing:.12em;color:#126eb5}.copy h3{margin:0;font-size:21px;line-height:1.2}.copy p{margin:0;color:#4c607a;font-size:13px;line-height:1.55}.copy .action{padding-top:10px;border-top:1px solid #dae5f0;color:#27567d;font-weight:650}
 .imageDisclaimer{margin:0;padding:0 22px 18px;color:#526780;font-size:11px;line-height:1.5}
 :global(main[data-theme="blue"]) .card{background:#102942;border-color:#285171;box-shadow:none}:global(main[data-theme="blue"]) .copy{color:#f3f8ff}:global(main[data-theme="blue"]) .copy small{color:#7ac7f8}:global(main[data-theme="blue"]) .copy p{color:#c0d3e6}:global(main[data-theme="blue"]) .copy .action{color:#a8d8fa;border-color:#315a7c}
