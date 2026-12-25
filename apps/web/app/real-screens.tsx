@@ -7,16 +7,17 @@ const screens = [
   { file: "clientes", title: "Clientes", text: "Cadastre nome e contato e encontre as informações de clientes já registrados.", action: "Use a busca para localizar um cadastro existente." },
 ];
 
-export function RealScreens({ includePizzeria = false }: { includePizzeria?: boolean }) {
+export function RealScreens({ includePizzeria = false, websitePreview = false }: { includePizzeria?: boolean; websitePreview?: boolean }) {
   const visibleScreens = includePizzeria ? [...screens, {
     file: "pizzaria", title: "Pizzaria", text: "Monte pizzas por tamanho e sabor, acrescente bordas e acompanhe os pedidos na produção.", action: "Confira a comanda e envie o pedido para a cozinha.",
   }] : screens;
   return <div className={styles.gallery}>
     {visibleScreens.map((screen, index) => <article className={styles.card} key={screen.file}>
-      <a className={styles.imageLink} href={`/telas-reais/${screen.file}.png`} target="_blank" rel="noreferrer" aria-label={`Abrir imagem da tela ${screen.title} em tamanho original`}>
-        <img src={`/telas-reais/${screen.file}.png`} alt={`Tela real de ${screen.title} no ambiente de demonstração do Venda+`} loading="lazy" />
+      <a className={styles.imageLink} href={`/telas-reais/${websitePreview && screen.file === "pdv" ? "pdv-site" : screen.file}.png`} target="_blank" rel="noreferrer" aria-label={`Abrir imagem da tela ${screen.title} em tamanho original`}>
+        <img src={`/telas-reais/${websitePreview && screen.file === "pdv" ? "pdv-site" : screen.file}.png`} alt={websitePreview && screen.file === "pdv" ? "Ilustração baseada na tela de venda do Venda+, com imagens de produtos ajustadas" : `Tela real de ${screen.title} no ambiente de demonstração do Venda+`} loading="lazy" />
       </a>
       <div className={styles.copy}><small>{String(index + 1).padStart(2, "0")} · VENDA+</small><h3>{screen.title}</h3><p>{screen.text}</p><p className={styles.action}>{screen.action}</p></div>
+      {websitePreview && screen.file === "pdv" && <p className={styles.imageDisclaimer}>Imagem ilustrativa baseada na tela do Venda+, com fotos ajustadas.</p>}
     </article>)}
   </div>;
 }

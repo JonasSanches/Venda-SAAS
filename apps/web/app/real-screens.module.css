@@ -4,5 +4,6 @@
 .imageLink img{display:block;width:100%;height:auto;aspect-ratio:1920/990;object-fit:contain}
 .imageLink:focus-visible{outline:3px solid #f5bd22;outline-offset:-3px}
 .copy{display:grid;gap:8px;padding:20px 22px;color:#142b48}.copy small{font-size:10px;font-weight:800;letter-spacing:.12em;color:#126eb5}.copy h3{margin:0;font-size:21px;line-height:1.2}.copy p{margin:0;color:#4c607a;font-size:13px;line-height:1.55}.copy .action{padding-top:10px;border-top:1px solid #dae5f0;color:#27567d;font-weight:650}
+.imageDisclaimer{margin:0;padding:0 22px 18px;color:#526780;font-size:11px;line-height:1.5}
 :global(main[data-theme="blue"]) .card{background:#102942;border-color:#285171;box-shadow:none}:global(main[data-theme="blue"]) .copy{color:#f3f8ff}:global(main[data-theme="blue"]) .copy small{color:#7ac7f8}:global(main[data-theme="blue"]) .copy p{color:#c0d3e6}:global(main[data-theme="blue"]) .copy .action{color:#a8d8fa;border-color:#315a7c}
 @media(max-width:700px){.gallery{grid-template-columns:1fr;gap:14px}.copy{padding:16px}.copy h3{font-size:19px}}

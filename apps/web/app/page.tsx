@@ -738,8 +738,8 @@ function Login({ onLogin }: { onLogin: (s: Session) => void }) {
 
       </section>
       <section className="product-showcase" aria-labelledby="product-showcase-title">
-        <div className="showcase-heading"><small>TELAS DO VENDA+ · AMBIENTE DE DEMONSTRAÇÃO</small><h2 id="product-showcase-title">Conheça as telas que apoiam sua operação.</h2><p>Veja o painel, as vendas, o estoque e os clientes no Venda+. As capturas mostram a interface real com dados de uma empresa fictícia; alguns rótulos da imagem estão em português e inglês.</p></div>
-        <RealScreens />
+        <div className="showcase-heading"><small>TELAS DO VENDA+ · AMBIENTE DE DEMONSTRAÇÃO</small><h2 id="product-showcase-title">Conheça as telas que apoiam sua operação.</h2><p>Veja o painel, as vendas, o estoque e os clientes no Venda+. As imagens usam dados fictícios e podem conter ajustes visuais; alguns rótulos estão em português e inglês.</p></div>
+        <RealScreens websitePreview />
       </section>
       <section className="segment-section" id="segmentos" aria-labelledby="segment-title">
         <div className="section-heading"><small>ESPECIALISTAS EM OPERAÇÕES DE NEGÓCIOS</small><h2 id="segment-title">Uma solução completa, customizada para o que a sua operação exige.</h2><p>Somos especialistas nos segmentos abaixo. Entregamos uma única plataforma para vendas, serviços, produtos, estoque, caixa, equipe e filiais, modelada para a realidade da sua empresa e apoiada em boas práticas comprovadas e continuamente atualizadas.</p></div>
