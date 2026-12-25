@@ -36,7 +36,7 @@ export function RealScreens({ includePizzeria = false, websitePreview = false }:
       <div className={styles.dialogContent}>
         <header className={styles.dialogHeader}>
           <div><small>TELAS DO VENDA+ · {String(selected + 1).padStart(2, "0")} / {String(visibleScreens.length).padStart(2, "0")}</small><h2 id="screen-dialog-title">{current.title}</h2></div>
-          <button type="button" className={styles.closeButton} onClick={() => dialogRef.current?.close()} aria-label="Fechar visualização">×</button>
+          <button type="button" className={styles.closeButton} onClick={() => dialogRef.current?.close()} aria-label="Fechar visualização"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         </header>
         <div className={`${styles.imageViewport} ${zoomed ? styles.zoomed : ""}`} tabIndex={zoomed ? 0 : undefined} aria-label={zoomed ? "Imagem ampliada; role para ver os detalhes" : undefined}>
           <img src={imagePath(current.file)} alt={`Tela de ${current.title} no ambiente de demonstração`} />
