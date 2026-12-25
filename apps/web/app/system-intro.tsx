@@ -6,8 +6,14 @@ import styles from "./system-intro.module.css";
 export function SystemIntro({ onFinish }: { onFinish: () => void }) {
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const audio = new Audio("/vendamais-intro-test.mp3");
+    audio.volume = 0.3;
+    audio.playbackRate = 1.12;
+    audio.preservesPitch = false;
+    if (!reducedMotion) void audio.play().catch(() => {});
+    const fade = window.setTimeout(() => { audio.volume = 0.12; }, 1650);
     const timer = window.setTimeout(onFinish, reducedMotion ? 100 : 2200);
-    return () => window.clearTimeout(timer);
+    return () => { window.clearTimeout(timer); window.clearTimeout(fade); audio.pause(); audio.currentTime = 0; };
   }, [onFinish]);
 
   return <div className={styles.intro} role="status" aria-label="Abrindo Venda+">
