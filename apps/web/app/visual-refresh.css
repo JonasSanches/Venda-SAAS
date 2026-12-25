@@ -37,6 +37,33 @@
 .public-home :is(a, button):focus-visible { outline: 3px solid #2478c4; outline-offset: 3px; }
 
 /* Painel baseado em cartões, mantendo indicadores ligados aos dados existentes. */
+main[data-theme="blue"] {
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+main[data-theme="blue"] > aside {
+  background: #07182a;
+  border-color: #203d59;
+}
+main[data-theme="blue"] > aside nav button {
+  min-height: 42px;
+  transition: background-color .15s ease, color .15s ease;
+}
+main[data-theme="blue"] > aside nav button.active {
+  background: #158bd0;
+  color: #fff;
+}
+main[data-theme="blue"] .content > header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #22445f;
+}
+main[data-theme="blue"] .content > header h1 { letter-spacing: -.035em; }
+main[data-theme="blue"] .notice {
+  background: #113653;
+  border: 1px solid #285575;
+  border-radius: 12px;
+  color: #e1effb;
+}
+main[data-theme="blue"] .notice strong { color: #77d0ff; }
 main[data-theme="blue"] .executive-metrics { gap: 12px; }
 main[data-theme="blue"] .executive-metrics article {
   border-radius: 14px;
@@ -50,7 +77,12 @@ main[data-theme="blue"] .executive-chart,
 main[data-theme="blue"] .executive-alerts { border-radius: 16px; background: #102c49; border-color: #2b5579; }
 main[data-theme="blue"] .executive-analysis h2 { color: #f5f9ff; }
 main[data-theme="blue"] .executive-analysis p { color: #b8cee3; }
-main[data-theme="blue"] .modules article { border-radius: 12px; }
+main[data-theme="blue"] .modules article {
+  border-radius: 12px;
+  background: #102c49;
+  border-color: #2b5579;
+}
+main[data-theme="blue"] .modules article:hover { border-color: #63bde8; }
 main[data-theme="blue"] .content > header { gap: 14px; }
 main[data-theme="blue"] > aside nav button { border-radius: 9px; }
 main[data-theme="blue"] :is(.cash-summary article, .cash-actions form, .pdv-scanner, .pdv aside.cart, .stock-form, .product-form, .user-form, .branch-form, .fiscal-grid form, .pizzeria-panel > header) {
@@ -64,6 +96,12 @@ main[data-theme="blue"] .content :is(label, .pdv-scanner label, .cart label) { c
 main[data-theme="blue"] .content :is(input, textarea)::placeholder { color: #a2b8ce; opacity: 1; }
 main[data-theme="blue"] .pdv-scanner .secondary { color: #9edaff !important; border-color: #5385aa !important; }
 main[data-theme="blue"] :is(.table, .pdv-product-tile, .stock-product-card, .pizza-kds-column article, .theme-option) { border-radius: 12px; }
+main[data-theme="blue"] .content :is(.cash-summary article, .cash-actions form, .pdv-scanner, .pdv aside.cart, .product-form, .stock-form, .user-form, .branch-form, .fiscal-grid form) {
+  border-color: #2b5579;
+  box-shadow: 0 8px 24px #020d1b1a;
+}
+main[data-theme="blue"] .content :is(input, select, textarea) { border-color: #376383; }
+main[data-theme="blue"] .content :is(button, a):focus-visible { outline: 2px solid #95d9ff; outline-offset: 3px; }
 .signup-page { background: #fff; }
 .signup-page .signup-card { border-radius: 18px; box-shadow: 0 16px 42px #163a6710; }
 @media (max-width: 850px) {
@@ -72,7 +110,10 @@ main[data-theme="blue"] :is(.table, .pdv-product-tile, .stock-product-card, .piz
 }
 @media (max-width: 520px) {
   .public-home > .login-commercial { padding: 22px 14px 30px; }
+  main[data-theme="blue"] .executive-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main[data-theme="blue"] .executive-metrics article { padding: 14px; }
+  main[data-theme="blue"] .executive-metrics strong { font-size: 19px; white-space: normal; overflow-wrap: anywhere; }
+  main[data-theme="blue"] .content > header { padding-bottom: 14px; }
 }
 
 /* Marca aplicada na prévia pública e no acesso interno. */
