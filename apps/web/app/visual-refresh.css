@@ -123,12 +123,12 @@ main[data-theme="blue"] .content :is(button, a):focus-visible { outline: 2px sol
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  padding: 3px;
-  background: #f6faff;
-  border: 1px solid #cbdbea;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 .brand-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
 main[data-theme]>aside>.brand .brand-symbol { width: 40px; height: 40px; padding: 0; background: transparent; border: 0; border-radius: 0; }
