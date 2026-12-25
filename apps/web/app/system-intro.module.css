@@ -1,0 +1,9 @@
+.intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#061b33;color:white;animation:exit .45s ease 1.75s forwards}
+.glow{position:absolute;width:min(70vw,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#167fc96b 0%,#0a3f6e48 35%,transparent 70%);opacity:0;transform:scale(.65);animation:glow 1.6s ease-out forwards}
+.mark{position:relative;display:flex;align-items:center;gap:15px;opacity:0;transform:translateY(10px) scale(.96);animation:reveal .7s cubic-bezier(.2,.7,.2,1) .15s forwards}
+.mark img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 6px 18px #1394e866)}
+.word{font-size:clamp(37px,7vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1}.word span{color:#f4b52b}
+.skip{position:absolute;right:24px;bottom:max(22px,env(safe-area-inset-bottom));padding:10px 14px;border:1px solid #a7c9e05e;border-radius:8px;background:#0b2a48;color:#dbeeff;font:inherit;font-size:12px;cursor:pointer}
+.skip:focus-visible{outline:3px solid #ffca4b;outline-offset:3px}
+@keyframes reveal{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes glow{to{opacity:1;transform:scale(1.2)}}@keyframes exit{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro{animation:none}.mark{opacity:1;transform:none;animation:none}.glow{display:none}}

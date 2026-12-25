@@ -16,6 +16,7 @@ import { SquareMeterCalculator } from "./square-meter-calculator";
 import { OrderAssistant } from "./order-assistant";
 import { calculateProductUnits } from "./product-area-calculation";
 import { RealScreens } from "./real-screens";
+import { SystemIntro } from "./system-intro";
 type Product = {
   id: string;
   sku: string;
@@ -167,6 +168,8 @@ function MenuIcon({ name }: { name: string }) {
 }
 export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
+  const [showIntro, setShowIntro] = useState(false);
+  const finishIntro = useCallback(() => setShowIntro(false), []);
   const [products, setProducts] = useState<Product[]>([]);
   const sessionToken = useRef<string | null>(null);
   const [summary, setSummary] = useState<Summary>({
@@ -317,6 +320,7 @@ export default function Home() {
       <Login
         onLogin={(value) => {
           sessionToken.current = value.accessToken;
+          setShowIntro(!value.user.roles.includes("PLATFORM_ADMIN"));
           setProducts([]);
           setSummary({ products: 0, stockUnits: 0, orders: 0, revenue: 0, cashOpen: false });
           setError("");
@@ -332,7 +336,7 @@ export default function Home() {
       </div>
     );
   if (session.user.email.trim().toLowerCase() === "brcolorozanan@gmail.com" && !supportView)
-    return <><OrderAssistant token={session.accessToken} userName={session.user.name} userEmail={session.user.email} onChangePassword={()=>setPasswordOpen(true)} companyName={session.tenant.name} logo={session.tenant.logoDataUrl} theme={theme} themeOptions={systemThemes} onThemeChange={value=>{const next=systemThemes.find(option=>option.id===value)?.id;if(next){setTheme(next);localStorage.setItem(`vendamais-theme:${session.tenant.tenantId}`,next)}}} canConfigure={session.user.roles.some(role=>["ADMIN","MANAGER"].includes(role))} canEdit={session.user.roles.some(role=>["ADMIN","MANAGER","STOCK"].includes(role))} onLogout={()=>{sessionToken.current=null;setProducts([]);setSummary({products:0,stockUnits:0,orders:0,revenue:0,cashOpen:false});localStorage.removeItem("varejo-session");setSession(null)}} />{passwordOpen&&<ChangePassword token={session.accessToken} onClose={()=>setPasswordOpen(false)}/>}</>;
+    return <>{showIntro && <SystemIntro onFinish={finishIntro} />}<OrderAssistant token={session.accessToken} userName={session.user.name} userEmail={session.user.email} onChangePassword={()=>setPasswordOpen(true)} companyName={session.tenant.name} logo={session.tenant.logoDataUrl} theme={theme} themeOptions={systemThemes} onThemeChange={value=>{const next=systemThemes.find(option=>option.id===value)?.id;if(next){setTheme(next);localStorage.setItem(`vendamais-theme:${session.tenant.tenantId}`,next)}}} canConfigure={session.user.roles.some(role=>["ADMIN","MANAGER"].includes(role))} canEdit={session.user.roles.some(role=>["ADMIN","MANAGER","STOCK"].includes(role))} onLogout={()=>{sessionToken.current=null;setProducts([]);setSummary({products:0,stockUnits:0,orders:0,revenue:0,cashOpen:false});localStorage.removeItem("varejo-session");setSession(null)}} />{passwordOpen&&<ChangePassword token={session.accessToken} onClose={()=>setPasswordOpen(false)}/>}</>;
   if (!session.tenant.branch)
     return (
       <div className="login">
@@ -355,6 +359,7 @@ export default function Home() {
     };
   return (
     <main data-theme={theme} className="mobile-dock-page">
+      {showIntro && <SystemIntro onFinish={finishIntro} />}
       {supportView && <div style={{position:"fixed",top:0,left:0,right:0,zIndex:50,padding:"7px 16px",background:"#8a6818",color:"#fff",fontSize:12,fontWeight:800,textAlign:"center"}}>Visualização administrativa · somente leitura · sessão expira em 15 minutos</div>}
       <button ref={dockToggleRef} className="mobile-dock-toggle" type="button" aria-controls="main-navigation" aria-expanded={dockOpen} aria-label={dockOpen ? "Ocultar menu" : "Abrir menu"} onClick={()=>setDockOpen(open=>!open)}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={dockOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"}/></svg><span>Menu</span>
