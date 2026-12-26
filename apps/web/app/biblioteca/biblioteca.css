@@ -1,5 +1,8 @@
 /* Biblioteca alinhada à identidade visual do Venda+. */
-main.digital-store{display:block;min-width:0;background:#f4f8fc;color:#142b49;padding-bottom:80px}
+main.digital-store{display:block;min-width:0;background:#f4f8fc;color:#142b49;padding-bottom:80px;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+main.digital-store :is(button,input){font-family:inherit}
+main.digital-store :is(.digital-hero h1,.digital-heading h2,.digital-shelf-heading h2,.digital-grid h3,.digital-modal section h2,.checkout-modal section h2){font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.025em}
+main.digital-store :is(.digital-brand,.digital-prices,.digital-shelf-heading small){font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
 main.digital-store .digital-hero{background:#0b2748;color:#fff;padding-top:26px;padding-bottom:62px}
 main.digital-store .digital-brand{margin-bottom:48px;gap:10px}
 main.digital-store .digital-brand b{color:#fff;font-size:20px}
